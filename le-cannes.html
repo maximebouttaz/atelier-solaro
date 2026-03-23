@@ -1395,27 +1395,11 @@ body {
 
   <!-- GALERIE -->
   <div class="pdp-gallery">
-    <div class="pdp-gallery-main color-sauge" id="galleryMain">
-      <span class="gallery-badge">Confectionné en France</span>
-
-      <!-- Photos reelles -->
-      <div class="pdp-photo-wrap active" id="photoWrap">
-        <img id="mainPhoto" src="images/cannes-sauge-full.webp" alt="Le Cannes — Gris Sauge">
-      </div>
-
-      <!-- Navigation photos -->
-      <div class="pdp-photo-nav active" id="photoNav">
-      </div>
+    <div class="gallery-stack-container" id="galleryStackContainer">
+      <div class="gallery-stack" id="stackA"></div>
+      <div class="gallery-stack hidden" id="stackB"></div>
     </div>
-
-    <div class="pdp-thumbs">
-      <div class="pdp-thumb pdp-thumb-sauge active" data-color="sauge" onclick="setColor('sauge')" style="padding:0;">
-        <img src="images/cannes-sauge-full.webp" alt="Gris Sauge" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;">
-      </div>
-      <div class="pdp-thumb pdp-thumb-bleu" data-color="bleu" onclick="setColor('bleu')" style="padding:0;">
-        <img src="images/cannes-bleu-full.webp" alt="Bleu Clair" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;">
-      </div>
-    </div>
+    <div class="gallery-dots" id="galleryDots"></div>
   </div>
 
   <!-- INFOS -->
@@ -1857,43 +1841,268 @@ const colors = {
   }
 };
 
+let currentColor = 'sauge';
 let selectedSize = null;
 
-function setColor(color) {
+let activeStack = 'A';
+let isAnimating = false;
+let currentLightboxIndex = 0;
+
+function buildStack(color, targetStack) {
   const c = colors[color];
-  const gallery = document.getElementById('galleryMain');
-  const photoWrap = document.getElementById('photoWrap');
-  const photoNav = document.getElementById('photoNav');
+  targetStack.innerHTML = '';
 
-  // All colors have photos
-  photoWrap.classList.add('active');
-  photoNav.classList.add('active');
-  document.getElementById('mainPhoto').src = c.photos[0].src;
-  document.getElementById('mainPhoto').alt = 'Le Cannes — ' + c.name;
-  photoNav.innerHTML = c.photos.map((p, i) =>
-    '<div class="pdp-photo-dot' + (i === 0 ? ' active' : '') + '" onclick="setMainPhoto(\'' + p.src + '\', this)">' +
-    '<img src="' + p.src + '" alt="' + p.alt + '">' +
-    '</div>'
-  ).join('');
+  c.photos.forEach((photo, i) => {
+    const div = document.createElement('div');
+    div.className = 'gallery-photo';
 
-  gallery.className = 'pdp-gallery-main ' + c.galleryClass;
-  document.getElementById('colorLabel').textContent = c.name;
+    if (i === 0) {
+      const badge = document.createElement('span');
+      badge.className = 'gallery-badge';
+      badge.textContent = 'Confectionné en France';
+      div.appendChild(badge);
+    }
+
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = 'Le Cannes — ' + photo.alt;
+    if (i > 0) img.loading = 'lazy';
+
+    img.onerror = function() {
+      this.style.display = 'none';
+      this.parentElement.classList.add('img-error');
+    };
+
+    // Hover zoom (desktop only — avoid synthesized hover on mobile tap)
+    if (window.matchMedia('(hover: hover)').matches) {
+      div.addEventListener('mouseenter', function() {
+        img.style.transform = 'scale(1.5)';
+      });
+      div.addEventListener('mousemove', function(e) {
+        const rect = div.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        img.style.transformOrigin = x + '% ' + y + '%';
+      });
+      div.addEventListener('mouseleave', function() {
+        img.style.transform = 'scale(1)';
+      });
+    }
+
+    div.addEventListener('click', function() {
+      openLightbox(i);
+    });
+
+    div.appendChild(img);
+    targetStack.appendChild(div);
+  });
+
+  updateDots(c.photos.length);
+}
+
+function updateDots(count) {
+  const dotsContainer = document.getElementById('galleryDots');
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Photo ' + (i + 1));
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function setColor(color) {
+  if (isAnimating) return;
+  currentColor = color;
+  const c = colors[color];
+
+  const stackA = document.getElementById('stackA');
+  const stackB = document.getElementById('stackB');
+  const container = document.getElementById('galleryStackContainer');
+  const currentStack = activeStack === 'A' ? stackA : stackB;
+  const nextStack = activeStack === 'A' ? stackB : stackA;
+
+  // If first load (no content in current stack), just show it
+  if (currentStack.children.length === 0) {
+    buildStack(color, currentStack);
+    currentStack.classList.remove('hidden');
+    setupMobileObserver();
+    document.querySelectorAll('.pdp-swatch').forEach(s => {
+      s.classList.toggle('active', s.dataset.color === color);
+    });
+    document.getElementById('colorLabel').textContent = c.name;
+    return;
+  }
+
+  // Build new stack for animation
+  buildStack(color, nextStack);
+
+  // Animation
+  isAnimating = true;
+  const isMobile = window.innerWidth <= 900;
+
+  if (isMobile) {
+    currentStack.style.transition = 'opacity 0.3s ease';
+    currentStack.style.opacity = '0';
+    setTimeout(() => {
+      currentStack.classList.add('hidden');
+      currentStack.style.transition = '';
+      currentStack.style.opacity = '';
+      currentStack.innerHTML = '';
+      nextStack.classList.remove('hidden');
+      activeStack = activeStack === 'A' ? 'B' : 'A';
+      isAnimating = false;
+      setupMobileObserver();
+    }, 300);
+  } else {
+    nextStack.classList.remove('hidden');
+    nextStack.classList.add('slide-enter');
+    nextStack.offsetHeight;
+
+    currentStack.classList.add('sliding-out');
+    nextStack.classList.remove('slide-enter');
+    nextStack.classList.add('sliding-in');
+
+    container.scrollTop = 0;
+
+    currentStack.addEventListener('transitionend', function handler() {
+      currentStack.removeEventListener('transitionend', handler);
+      currentStack.classList.remove('sliding-out');
+      currentStack.classList.add('hidden');
+      currentStack.innerHTML = '';
+      nextStack.classList.remove('sliding-in');
+      activeStack = activeStack === 'A' ? 'B' : 'A';
+      isAnimating = false;
+      setupMobileObserver();
+    }, { once: true });
+  }
 
   document.querySelectorAll('.pdp-swatch').forEach(s => {
     s.classList.toggle('active', s.dataset.color === color);
   });
-  document.querySelectorAll('.pdp-thumb').forEach(t => {
-    t.classList.toggle('active', t.dataset.color === color);
+  document.getElementById('colorLabel').textContent = c.name;
+}
+
+// ── Lightbox ──
+let previousFocus = null;
+
+function openLightbox(index) {
+  const c = colors[currentColor];
+  currentLightboxIndex = index;
+  const lightbox = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  const counter = document.getElementById('lightboxCounter');
+
+  img.src = c.photos[index].src;
+  img.alt = c.photos[index].alt;
+  counter.textContent = (index + 1) + ' / ' + c.photos.length;
+
+  previousFocus = document.activeElement;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('lightboxClose').focus();
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+  if (previousFocus) previousFocus.focus();
+}
+
+function navigateLightbox(dir) {
+  const c = colors[currentColor];
+  currentLightboxIndex = (currentLightboxIndex + dir + c.photos.length) % c.photos.length;
+  const img = document.getElementById('lightboxImg');
+  const counter = document.getElementById('lightboxCounter');
+
+  img.style.opacity = '0';
+  setTimeout(() => {
+    img.src = c.photos[currentLightboxIndex].src;
+    img.alt = c.photos[currentLightboxIndex].alt;
+    counter.textContent = (currentLightboxIndex + 1) + ' / ' + c.photos.length;
+    img.style.opacity = '1';
+  }, 150);
+}
+
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click', () => navigateLightbox(-1));
+document.getElementById('lightboxNext').addEventListener('click', () => navigateLightbox(1));
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+document.addEventListener('keydown', function(e) {
+  const lightbox = document.getElementById('lightbox');
+  if (!lightbox.classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navigateLightbox(-1);
+  if (e.key === 'ArrowRight') navigateLightbox(1);
+  if (e.key === 'Tab') {
+    const focusable = lightbox.querySelectorAll('button');
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+(function() {
+  let touchStartX = 0;
+  const lightbox = document.getElementById('lightbox');
+
+  lightbox.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  lightbox.addEventListener('touchend', function(e) {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 50) {
+      navigateLightbox(diff > 0 ? -1 : 1);
+    }
+  }, { passive: true });
+})();
+
+let mobileObserver = null;
+
+function setupMobileObserver() {
+  if (mobileObserver) mobileObserver.disconnect();
+
+  const container = document.getElementById('galleryStackContainer');
+  const dots = document.querySelectorAll('.gallery-dot');
+  if (dots.length === 0) return;
+
+  mobileObserver = new IntersectionObserver((entries) => {
+    let bestEntry = null;
+    entries.forEach(entry => {
+      if (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio) {
+        bestEntry = entry;
+      }
+    });
+    if (bestEntry && bestEntry.intersectionRatio > 0.5) {
+      const photos = container.querySelectorAll('.gallery-photo');
+      const index = Array.from(photos).indexOf(bestEntry.target);
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+  }, {
+    root: container,
+    threshold: 0.5
+  });
+
+  const currentStack = activeStack === 'A'
+    ? document.getElementById('stackA')
+    : document.getElementById('stackB');
+  currentStack.querySelectorAll('.gallery-photo').forEach(photo => {
+    mobileObserver.observe(photo);
   });
 }
 
-function setMainPhoto(src, dot) {
-  document.getElementById('mainPhoto').src = src;
-  document.querySelectorAll('.pdp-photo-dot').forEach(d => d.classList.remove('active'));
-  dot.classList.add('active');
-}
-
-// Init : afficher Gris Sauge au chargement
 document.addEventListener('DOMContentLoaded', () => setColor('sauge'));
 
 function setSize(btn) {
@@ -1952,21 +2161,14 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// ── Zoom photo ──
-const galleryMain = document.getElementById('galleryMain');
-galleryMain.addEventListener('click', function(e) {
-  this.classList.toggle('zoomed');
-});
-galleryMain.addEventListener('mousemove', function(e) {
-  if (!this.classList.contains('zoomed')) return;
-  const rect = this.getBoundingClientRect();
-  const x = ((e.clientX - rect.left) / rect.width) * 100;
-  const y = ((e.clientY - rect.top) / rect.height) * 100;
-  const img = this.querySelector('.pdp-photo-wrap.active img');
-  if (img) {
-    img.style.transformOrigin = x + '% ' + y + '%';
-  }
-});
 </script>
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+  <button class="lightbox-prev" id="lightboxPrev" aria-label="Photo précédente">&lsaquo;</button>
+  <button class="lightbox-next" id="lightboxNext" aria-label="Photo suivante">&rsaquo;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <span class="lightbox-counter" id="lightboxCounter"></span>
+</div>
 </body>
 </html>
