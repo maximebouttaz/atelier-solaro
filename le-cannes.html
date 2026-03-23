@@ -1817,6 +1817,14 @@ body {
   <a href="03-landing-page.html#precommande" class="mobile-cta-btn">Précommander &rarr;</a>
 </div>
 
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+  <button class="lightbox-prev" id="lightboxPrev" aria-label="Photo précédente">&lsaquo;</button>
+  <button class="lightbox-next" id="lightboxNext" aria-label="Photo suivante">&rsaquo;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <span class="lightbox-counter" id="lightboxCounter"></span>
+</div>
 
 <script>
 // ── Couleur config ──
@@ -2162,13 +2170,5 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 </script>
-<!-- LIGHTBOX -->
-<div class="lightbox-overlay" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
-  <button class="lightbox-prev" id="lightboxPrev" aria-label="Photo précédente">&lsaquo;</button>
-  <button class="lightbox-next" id="lightboxNext" aria-label="Photo suivante">&rsaquo;</button>
-  <img class="lightbox-img" id="lightboxImg" src="" alt="">
-  <span class="lightbox-counter" id="lightboxCounter"></span>
-</div>
 </body>
 </html>
