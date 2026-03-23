@@ -140,9 +140,9 @@ nav.scrolled {
   inset: 0;
   background: linear-gradient(
     to right,
-    rgba(15,28,42,0.92) 0%,
-    rgba(15,28,42,0.78) 55%,
-    rgba(15,28,42,0.38) 100%
+    rgba(15,28,42,0.82) 0%,
+    rgba(15,28,42,0.60) 55%,
+    rgba(15,28,42,0.25) 100%
   );
   z-index: 1;
 }
@@ -269,9 +269,46 @@ nav.scrolled {
   padding: 2.5rem;
 }
 
+.manifeste-card.has-image {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.manifeste-card.has-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.manifeste-card.has-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15,28,42,0.72) 0%, rgba(15,28,42,0.18) 100%);
+  z-index: 1;
+}
+
+.manifeste-card.has-image .matiere-num,
+.manifeste-card.has-image .matiere-name,
+.manifeste-card.has-image .matiere-desc {
+  position: relative;
+  z-index: 2;
+}
+
 .manifeste-card .matiere-num  { color: var(--or); opacity: 0.6; }
 .manifeste-card .matiere-name { color: var(--marine); }
 .manifeste-card .matiere-desc { color: rgba(26,46,66,0.5); }
+
+.manifeste-card.has-image .matiere-num  { color: var(--or-pale); opacity: 0.8; }
+.manifeste-card.has-image .matiere-name { color: var(--blanc); }
+.manifeste-card.has-image .matiere-desc { color: rgba(245,240,232,0.7); }
 
 /* ── ORIGINE ── */
 .origine {
@@ -280,33 +317,35 @@ nav.scrolled {
 }
 
 .origine-steps {
-  display: flex;
-  gap: 4rem;
-  margin-top: 4rem;
-}
-
-@media(max-width:800px){ .origine-steps{ flex-direction:column; gap:2.5rem; } }
-
-.origine-step { flex: 1; }
-
-.origine-photos {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2.5rem;
   margin-top: 4rem;
 }
 
-.origine-photo {
-  position: relative;
-  overflow: hidden;
+.origine-step {
+  display: flex;
+  flex-direction: column;
 }
 
-.origine-photo img {
+.origine-step-photo {
+  overflow: hidden;
+  height: 260px;
+  margin-bottom: 1.5rem;
+}
+
+.origine-step-photo img {
   width: 100%;
-  height: 320px;
+  height: 100%;
   object-fit: cover;
   object-position: center;
   display: block;
+}
+
+.origine-step-text {}
+
+@media(max-width:900px){
+  .origine-steps { grid-template-columns: 1fr; gap: 2rem; }
 }
 
 .origine-photo-label {
@@ -605,6 +644,14 @@ nav.scrolled {
   color: var(--or);
 }
 
+.price-old {
+  font-family: var(--fd);
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: rgba(26,46,66,0.3);
+  text-decoration: line-through;
+}
+
 .price-badge {
   font-size: 0.55rem;
   letter-spacing: 0.15em;
@@ -613,6 +660,30 @@ nav.scrolled {
   color: var(--or);
   padding: 0.3rem 0.7rem;
   border: 1px solid rgba(201,169,110,0.3);
+}
+
+.product-specs {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.product-specs li {
+  font-size: 0.78rem;
+  color: rgba(26,46,66,0.5);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(26,46,66,0.06);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.product-specs li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: var(--or);
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .btn-precommande {
@@ -1016,7 +1087,7 @@ footer {
 
 <!-- ── HERO ── -->
 <section class="hero" id="hero">
-  <img src="images/mediterranee.png" alt="" class="hero-bg" aria-hidden="true">
+  <img src="images/hero-riviera.png" alt="" class="hero-bg" aria-hidden="true">
   <div class="hero-bg-overlay"></div>
 
   <div class="hero-geo">
@@ -1036,10 +1107,10 @@ footer {
       <em>du sud.</em>
     </h1>
 
-    <p class="hero-subtitle-jost">Lin français · Confectionné en France · Sur précommande</p>
+    <p class="hero-subtitle-jost">Lin français. Fait en France. Été 2026.</p>
 
     <div class="hero-actions">
-      <a href="#collection" class="btn-primary">Voir la collection &mdash; Précommande ouverte</a>
+      <a href="#collection" class="btn-primary">Découvrir la collection &rarr;</a>
     </div>
   </div>
 
@@ -1062,64 +1133,33 @@ footer {
 
 <!-- ── MANIFESTE ── -->
 <section class="manifeste" id="manifeste">
-  <span class="section-label">Notre engagement</span>
-  <h2 class="section-title">Pas du luxe.<br>Pas du fast-fashion.</h2>
+  <span class="section-label">Le style</span>
+  <h2 class="section-title">L'allure ne s'achète pas.<br><em>Elle se choisit.</em></h2>
 
   <div class="manifeste-grid">
-    <div class="manifeste-card">
+    <div class="manifeste-card has-image">
+      <img src="images/manifeste-posture.png" alt="Homme en costume lin — posture sur escalier méditerranéen">
       <span class="matiere-num">01</span>
-      <div class="matiere-name">Né à Cannes</div>
-      <p class="matiere-desc">Côte d'Azur · Atelier indépendant depuis le premier jour.</p>
+      <div class="matiere-name">Le bon vêtement change ta posture</div>
+      <p class="matiere-desc">Tu te tiens droit. Tu marches différemment. Les gens le remarquent.</p>
     </div>
-    <div class="manifeste-card">
+    <div class="manifeste-card has-image">
+      <img src="images/Cannes/Sable/cannes-sable-detail-revers.jpeg" alt="Détail revers lin — pin soleil doré">
       <span class="matiere-num">02</span>
-      <div class="matiere-name">Lin français</div>
-      <p class="matiere-desc">Cultivé en Normandie et Picardie. Tracé du champ au vêtement.</p>
+      <div class="matiere-name">Le détail fait l'homme</div>
+      <p class="matiere-desc">Un revers bien coupé, un lin qui tombe juste. Ceux qui savent, savent.</p>
     </div>
-    <div class="manifeste-card">
+    <div class="manifeste-card has-image">
+      <img src="images/manifeste-intemporel.png" alt="Main sur volant vintage — blazer lin, montre classique">
       <span class="matiere-num">03</span>
-      <div class="matiere-name">Confectionné en France</div>
-      <p class="matiere-desc">Façonné à la main dans nos ateliers. Chaque pièce numérotée.</p>
+      <div class="matiere-name">Intemporel > tendance</div>
+      <p class="matiere-desc">Les modes passent. L'allure reste.</p>
     </div>
-    <div class="manifeste-card">
+    <div class="manifeste-card has-image">
+      <img src="images/manifeste-memorable.jpeg" alt="Silhouette homme — veste sur l'épaule, jetée méditerranéenne">
       <span class="matiere-num">04</span>
-      <div class="matiere-name">Sur précommande</div>
-      <p class="matiere-desc">On fabrique ce qui est commandé. Zéro surstock, zéro gâchis.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ── ORIGINE ── -->
-<section class="origine" id="origine">
-  <span class="section-label">La matière</span>
-  <h2 class="section-title">L'histoire <em>du lin.</em></h2>
-
-  <div class="origine-steps">
-    <div class="origine-step">
-      <span class="origine-num">01</span>
-      <div class="origine-step-title">Cultivé</div>
-      <p class="origine-step-sub">Normandie · Picardie<br>Lin français</p>
-    </div>
-    <div class="origine-step">
-      <span class="origine-num">02</span>
-      <div class="origine-step-title">Tissé</div>
-      <p class="origine-step-sub">Lombardie · Vénétie<br>Ateliers italiens</p>
-    </div>
-    <div class="origine-step">
-      <span class="origine-num">03</span>
-      <div class="origine-step-title">Confectionné</div>
-      <p class="origine-step-sub">À la main · France<br>Sur précommande</p>
-    </div>
-  </div>
-
-  <div class="origine-photos">
-    <div class="origine-photo">
-      <img src="images/tissu-lin.png" alt="Lin 330g/m² — Normandie">
-      <span class="origine-photo-label">Cultivé · Lin français · Normandie</span>
-    </div>
-    <div class="origine-photo">
-      <img src="images/detail-couture.png" alt="Confectionné en France">
-      <span class="origine-photo-label">Confectionné · À la main · France</span>
+      <div class="matiere-name">La pièce dont on se souvient</div>
+      <p class="matiere-desc">Pas le t-shirt qu'on oublie. Le vêtement qu'on te complimente.</p>
     </div>
   </div>
 </section>
@@ -1128,30 +1168,33 @@ footer {
 <section class="collection" id="collection">
   <div class="collection-header">
     <span class="section-label">Collection</span>
-    <h2 class="section-title">La <em>collection.</em></h2>
+    <h2 class="section-title">Deux <em>pièces.</em></h2>
   </div>
 
   <div class="collection-rows">
 
-    <!-- Le Cannes — citation gauche, texte droite -->
+    <!-- Le Cannes — image gauche, texte droite -->
     <div class="collection-row">
-      <div class="collection-row-image collection-row-citation" style="background:var(--creme);">
-        <p class="collection-quote">&ldquo;La veste qu&rsquo;on n&rsquo;enl&egrave;ve pas.&rdquo;</p>
-        <span class="collection-quote-attr">Le Cannes &middot; 220g</span>
+      <div class="collection-row-image">
+        <img src="images/Cannes/Sable/cannes-sable-terrasse.png" alt="Le Cannes — Veste lin sable" style="object-position:center 15%;">
       </div>
       <div class="collection-row-info" style="background:var(--blanc);">
         <div class="product-showcase-name">Le Cannes</div>
-        <span class="product-showcase-sub">Veste sartoriale &middot; Lin 220g</span>
-        <p class="product-showcase-desc">Veste structur&eacute;e en lin 220g tiss&eacute; en Italie. Revers en pointe, boutons nacre. Le blazer qu&rsquo;on porte de la terrasse au d&icirc;ner.</p>
+        <span class="product-showcase-sub">Le costume complet</span>
+        <p class="product-showcase-desc">Veste et pantalon en lin italien. Ensemble ou séparément. Il structure la silhouette, il dure.</p>
+        <ul class="product-specs">
+          <li>Veste lin 220g + Pantalon lin 330g</li>
+          <li>Revers en pointe &middot; Boutons nacre</li>
+          <li>Taille haute &middot; Pattes de serrage</li>
+          <li>Confectionné en France</li>
+          <li>Livraison été 2026</li>
+        </ul>
         <div class="product-pricing">
+          <span class="price-old">299&euro;</span>
           <span class="price-new">249&euro;</span>
-          <span class="price-badge">Prix fondateur</span>
+          <span class="price-badge">-50&euro; prix fondateur</span>
         </div>
-        <a href="le-cannes.html" class="btn-precommande">Voir tous les d&eacute;tails &rarr;</a>
-        <div class="product-badges">
-          <span class="product-badge-item">Lin 220g/m&sup2;</span>
-          <span class="product-badge-item">Livraison &eacute;t&eacute; 2026</span>
-        </div>
+        <a href="le-cannes.html" class="btn-precommande">Précommander le costume &rarr;</a>
       </div>
     </div>
 
@@ -1159,25 +1202,65 @@ footer {
     <div class="collection-row">
       <div class="collection-row-info" style="background:var(--creme);">
         <div class="product-showcase-name">Le Croisette</div>
-        <span class="product-showcase-sub">Lin 330g &middot; Coupe sartoriale</span>
-        <p class="product-showcase-desc">Lin 330g tissé en Italie. Taille haute, une pince, tombée droite avec un léger fuseau à la cheville. La pièce qui structure la silhouette sans effort.</p>
+        <span class="product-showcase-sub">Le pantalon</span>
+        <p class="product-showcase-desc">Lin italien 330g, taille haute, une pince. La base. Le reste suit.</p>
+        <ul class="product-specs">
+          <li>Lin 330g/m² tissé en Italie</li>
+          <li>Taille haute &middot; Pattes de serrage</li>
+          <li>Confectionné en France</li>
+          <li>Livraison été 2026</li>
+        </ul>
         <div class="product-pricing">
-          <span class="price-new">159&euro;</span>
-          <span class="price-badge">Prix fondateur</span>
+          <span class="price-old">159&euro;</span>
+          <span class="price-new">129&euro;</span>
+          <span class="price-badge">-30&euro; prix fondateur</span>
         </div>
-        <a href="le-croisette.html" class="btn-precommande">Précommander maintenant</a>
-        <div class="product-badges">
-          <span class="product-badge-item">Lin 330g/m&sup2;</span>
-          <span class="product-badge-item">Confectionné en France</span>
-          <span class="product-badge-item">Livraison été 2026</span>
-        </div>
-        <a href="le-croisette.html" class="product-link">Voir tous les détails <span>&rarr;</span></a>
+        <a href="le-croisette.html" class="btn-precommande">Précommander &rarr;</a>
       </div>
       <div class="collection-row-image">
-        <img src="images/Croisette/Sable/croisette-sable-promenade.png" alt="Le Croisette — Sable Cannes" style="object-position:center 20%;">
+        <img src="images/Croisette/Bleu/Editorial_fashion_photography,_202603230050.png" alt="Le Croisette — Pantalon lin bleu marine" style="object-position:center 15%;">
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ── ORIGINE ── -->
+<section class="origine" id="origine">
+  <span class="section-label">La matière</span>
+  <h2 class="section-title">Du champ <em>au vêtement.</em></h2>
+
+  <div class="origine-steps">
+    <div class="origine-step">
+      <div class="origine-step-photo">
+        <img src="images/origine-cultive.png" alt="Lin français — Normandie">
+      </div>
+      <div class="origine-step-text">
+        <span class="origine-num">01</span>
+        <div class="origine-step-title">Cultivé</div>
+        <p class="origine-step-sub">Normandie · Picardie<br>Lin français, tracé du champ au vêtement.</p>
+      </div>
+    </div>
+    <div class="origine-step">
+      <div class="origine-step-photo">
+        <img src="images/origine-tisse.png" alt="Tissage italien">
+      </div>
+      <div class="origine-step-text">
+        <span class="origine-num">02</span>
+        <div class="origine-step-title">Tissé</div>
+        <p class="origine-step-sub">Lombardie · Vénétie<br>Ateliers italiens, savoir-faire centenaire.</p>
+      </div>
+    </div>
+    <div class="origine-step">
+      <div class="origine-step-photo">
+        <img src="images/mise-en-scene-portrait.png" alt="Confectionné en France">
+      </div>
+      <div class="origine-step-text">
+        <span class="origine-num">03</span>
+        <div class="origine-step-title">Confectionné</div>
+        <p class="origine-step-sub">À la main · France<br>Chaque pièce numérotée, sur précommande.</p>
+      </div>
+    </div>
   </div>
 </section>
 
