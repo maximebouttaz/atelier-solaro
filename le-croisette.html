@@ -147,6 +147,7 @@ body {
   inset: 0;
   opacity: 0;
   pointer-events: none;
+  visibility: hidden;
 }
 
 .gallery-stack.sliding-out {
@@ -179,9 +180,6 @@ body {
   transform-origin: center center;
 }
 
-.gallery-photo:hover img {
-  transform: scale(1.03);
-}
 
 .gallery-photo.img-error {
   min-height: 400px;
@@ -1397,58 +1395,11 @@ body {
 
   <!-- GALERIE -->
   <div class="pdp-gallery">
-    <div class="pdp-gallery-main color-marine" id="galleryMain">
-      <span class="gallery-badge">Confectionné en France</span>
-
-      <!-- Photos reelles -->
-      <div class="pdp-photo-wrap active" id="photoWrap">
-        <img id="mainPhoto" src="images/croisette-marine-terrasse.png" alt="Le Croisette — Marine Profond">
-      </div>
-
-      <!-- Navigation photos -->
-      <div class="pdp-photo-nav active" id="photoNav">
-      </div>
-
-      <div class="pdp-svg-wrap" id="svgWrap">
-        <svg width="200" height="440" viewBox="0 0 200 440" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Ceinture taille haute avec boucle -->
-          <rect id="pantalon-ceinture" x="42" y="0" width="116" height="18" rx="2" fill="#1A2E42"/>
-          <rect x="90" y="3" width="20" height="12" rx="1.5" fill="#C9A96E" opacity="0.5"/>
-          <!-- Pattes de serrage laterales -->
-          <rect x="42" y="16" width="8" height="6" rx="1" fill="#C9A96E" opacity="0.3"/>
-          <rect x="150" y="16" width="8" height="6" rx="1" fill="#C9A96E" opacity="0.3"/>
-          <!-- Corps principal -->
-          <path id="pantalon-fill" d="M42 18 L158 18 L170 170 L156 430 L108 425 L100 190 L92 425 L44 430 L30 170 Z" fill="#1A2E42"/>
-          <!-- Pince gauche -->
-          <path id="pantalon-pince-l" d="M78 18 L75 100" stroke="rgba(201,169,110,0.2)" stroke-width="1" fill="none"/>
-          <!-- Pince droite -->
-          <path id="pantalon-pince-r" d="M122 18 L125 100" stroke="rgba(201,169,110,0.2)" stroke-width="1" fill="none"/>
-          <!-- Pli central jambe gauche -->
-          <line x1="68" y1="100" x2="75" y2="420" stroke="rgba(255,255,255,0.04)" stroke-width="0.8"/>
-          <!-- Pli central jambe droite -->
-          <line x1="132" y1="100" x2="125" y2="420" stroke="rgba(255,255,255,0.04)" stroke-width="0.8"/>
-          <!-- Poche montre -->
-          <path d="M50 30 L50 55 Q50 58 53 58 L68 58" stroke="rgba(201,169,110,0.15)" stroke-width="0.8" fill="none"/>
-          <!-- Couture laterale gauche -->
-          <path d="M48 18 C42 70 34 130 30 170" stroke="rgba(255,255,255,0.04)" stroke-width="1" fill="none"/>
-          <!-- Couture laterale droite -->
-          <path d="M152 18 C158 70 166 130 170 170" stroke="rgba(255,255,255,0.04)" stroke-width="1" fill="none"/>
-          <!-- Ourlet non fini gauche -->
-          <path d="M44 424 L44 432 L92 427 L92 419" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" fill="none" stroke-dasharray="3 2"/>
-          <!-- Ourlet non fini droit -->
-          <path d="M108 419 L108 427 L156 432 L156 424" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" fill="none" stroke-dasharray="3 2"/>
-        </svg>
-      </div>
+    <div class="gallery-stack-container" id="galleryStackContainer">
+      <div class="gallery-stack" id="stackA"></div>
+      <div class="gallery-stack hidden" id="stackB"></div>
     </div>
-
-    <div class="pdp-thumbs">
-      <div class="pdp-thumb pdp-thumb-marine active" data-color="marine" onclick="setColor('marine')" style="padding:0;">
-        <img src="images/croisette-marine-terrasse.png" alt="Marine Profond" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;">
-      </div>
-      <div class="pdp-thumb pdp-thumb-sable" data-color="sable" onclick="setColor('sable')" style="padding:0;">
-        <img src="images/Croisette/Sable/croisette-sable-promenade.png" alt="Sable Cannes" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;">
-      </div>
-    </div>
+    <div class="gallery-dots" id="galleryDots"></div>
   </div>
 
   <!-- INFOS -->
@@ -1909,56 +1860,280 @@ const colors = {
 let currentColor = 'marine';
 let selectedSize = null;
 
+let activeStack = 'A';
+let isAnimating = false;
+let currentLightboxIndex = 0;
+
+function buildStack(color, targetStack) {
+  const c = colors[color];
+  targetStack.innerHTML = '';
+
+  c.photos.forEach((photo, i) => {
+    const div = document.createElement('div');
+    div.className = 'gallery-photo';
+
+    // Badge on first photo only
+    if (i === 0) {
+      const badge = document.createElement('span');
+      badge.className = 'gallery-badge';
+      badge.textContent = 'Confectionné en France';
+      div.appendChild(badge);
+    }
+
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = 'Le Croisette — ' + photo.alt;
+    if (i > 0) img.loading = 'lazy';
+
+    // Error fallback
+    img.onerror = function() {
+      this.style.display = 'none';
+      this.parentElement.classList.add('img-error');
+    };
+
+    // Hover zoom
+    div.addEventListener('mouseenter', function() {
+      img.style.transform = 'scale(1.5)';
+    });
+    div.addEventListener('mousemove', function(e) {
+      const rect = div.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      img.style.transformOrigin = x + '% ' + y + '%';
+    });
+    div.addEventListener('mouseleave', function() {
+      img.style.transform = 'scale(1)';
+    });
+
+    // Click to open lightbox
+    div.addEventListener('click', function() {
+      openLightbox(i);
+    });
+
+    div.appendChild(img);
+    targetStack.appendChild(div);
+  });
+
+  // Update mobile dots
+  updateDots(c.photos.length);
+}
+
+function updateDots(count) {
+  const dotsContainer = document.getElementById('galleryDots');
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Photo ' + (i + 1));
+    dotsContainer.appendChild(dot);
+  }
+}
+
 function setColor(color) {
+  if (isAnimating) return;
   currentColor = color;
   const c = colors[color];
-  const gallery = document.getElementById('galleryMain');
-  const svgWrap = document.getElementById('svgWrap');
-  const photoWrap = document.getElementById('photoWrap');
-  const photoNav = document.getElementById('photoNav');
 
-  if (c.photos) {
-    // Couleur avec photos : afficher photos, cacher SVG
-    svgWrap.style.opacity = '0';
-    photoWrap.classList.add('active');
-    photoNav.classList.add('active');
-    document.getElementById('mainPhoto').src = c.photos[0].src;
-    document.getElementById('mainPhoto').alt = 'Le Croisette — ' + c.name;
-    // Generer les dots
-    photoNav.innerHTML = c.photos.map((p, i) =>
-      '<div class="pdp-photo-dot' + (i === 0 ? ' active' : '') + '" onclick="setMainPhoto(\'' + p.src + '\', this)">' +
-      '<img src="' + p.src + '" alt="' + p.alt + '">' +
-      '</div>'
-    ).join('');
-  } else {
-    // Couleur sans photos : SVG
-    svgWrap.style.opacity = '1';
-    photoWrap.classList.remove('active');
-    photoNav.classList.remove('active');
-    document.getElementById('pantalon-fill').setAttribute('fill', c.fill);
-    document.getElementById('pantalon-ceinture').setAttribute('fill', c.ceinture);
-    document.getElementById('pantalon-pince-l').setAttribute('stroke', c.pince);
-    document.getElementById('pantalon-pince-r').setAttribute('stroke', c.pince);
+  const stackA = document.getElementById('stackA');
+  const stackB = document.getElementById('stackB');
+  const container = document.getElementById('galleryStackContainer');
+  const currentStack = activeStack === 'A' ? stackA : stackB;
+  const nextStack = activeStack === 'A' ? stackB : stackA;
+
+  // Build new stack
+  buildStack(color, nextStack);
+
+  // If first load (no content in current stack), just show it
+  if (currentStack.children.length === 0) {
+    buildStack(color, currentStack);
+    currentStack.classList.remove('hidden');
+    // Setup mobile IntersectionObserver
+    setupMobileObserver();
+    // Update swatches
+    document.querySelectorAll('.pdp-swatch').forEach(s => {
+      s.classList.toggle('active', s.dataset.color === color);
+    });
+    document.getElementById('colorLabel').textContent = c.name;
+    return;
   }
 
-  gallery.className = 'pdp-gallery-main ' + c.galleryClass;
-  document.getElementById('colorLabel').textContent = c.name;
+  // Animation
+  isAnimating = true;
+  const isMobile = window.innerWidth <= 900;
 
+  if (isMobile) {
+    // Mobile: crossfade (no horizontal slide — would conflict with scroll-snap)
+    currentStack.style.transition = 'opacity 0.3s ease';
+    currentStack.style.opacity = '0';
+    setTimeout(() => {
+      currentStack.classList.add('hidden');
+      currentStack.style.transition = '';
+      currentStack.style.opacity = '';
+      currentStack.innerHTML = '';
+      nextStack.classList.remove('hidden');
+      activeStack = activeStack === 'A' ? 'B' : 'A';
+      isAnimating = false;
+      setupMobileObserver();
+    }, 300);
+  } else {
+    // Desktop: horizontal slide
+    nextStack.classList.remove('hidden');
+    nextStack.classList.add('slide-enter');
+    // Force reflow
+    nextStack.offsetHeight;
+
+    currentStack.classList.add('sliding-out');
+    nextStack.classList.remove('slide-enter');
+    nextStack.classList.add('sliding-in');
+
+    // Reset scroll
+    container.scrollTop = 0;
+
+    // Cleanup after transition
+    currentStack.addEventListener('transitionend', function handler() {
+      currentStack.removeEventListener('transitionend', handler);
+      currentStack.classList.remove('sliding-out');
+      currentStack.classList.add('hidden');
+      currentStack.innerHTML = '';
+      nextStack.classList.remove('sliding-in');
+      activeStack = activeStack === 'A' ? 'B' : 'A';
+      isAnimating = false;
+      setupMobileObserver();
+    }, { once: true });
+  }
+
+  // Update UI
   document.querySelectorAll('.pdp-swatch').forEach(s => {
     s.classList.toggle('active', s.dataset.color === color);
   });
-  document.querySelectorAll('.pdp-thumb').forEach(t => {
-    t.classList.toggle('active', t.dataset.color === color);
+  document.getElementById('colorLabel').textContent = c.name;
+}
+
+// ── Lightbox ──
+let previousFocus = null;
+
+function openLightbox(index) {
+  const c = colors[currentColor];
+  currentLightboxIndex = index;
+  const lightbox = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  const counter = document.getElementById('lightboxCounter');
+
+  img.src = c.photos[index].src;
+  img.alt = c.photos[index].alt;
+  counter.textContent = (index + 1) + ' / ' + c.photos.length;
+
+  previousFocus = document.activeElement;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('lightboxClose').focus();
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+  if (previousFocus) previousFocus.focus();
+}
+
+function navigateLightbox(dir) {
+  const c = colors[currentColor];
+  currentLightboxIndex = (currentLightboxIndex + dir + c.photos.length) % c.photos.length;
+  const img = document.getElementById('lightboxImg');
+  const counter = document.getElementById('lightboxCounter');
+
+  img.style.opacity = '0';
+  setTimeout(() => {
+    img.src = c.photos[currentLightboxIndex].src;
+    img.alt = c.photos[currentLightboxIndex].alt;
+    counter.textContent = (currentLightboxIndex + 1) + ' / ' + c.photos.length;
+    img.style.opacity = '1';
+  }, 150);
+}
+
+// Lightbox event listeners
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click', () => navigateLightbox(-1));
+document.getElementById('lightboxNext').addEventListener('click', () => navigateLightbox(1));
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+document.addEventListener('keydown', function(e) {
+  const lightbox = document.getElementById('lightbox');
+  if (!lightbox.classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navigateLightbox(-1);
+  if (e.key === 'ArrowRight') navigateLightbox(1);
+  // Focus trap
+  if (e.key === 'Tab') {
+    const focusable = lightbox.querySelectorAll('button');
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+// ── Mobile touch swipe in lightbox ──
+(function() {
+  let touchStartX = 0;
+  const lightbox = document.getElementById('lightbox');
+
+  lightbox.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  lightbox.addEventListener('touchend', function(e) {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 50) {
+      navigateLightbox(diff > 0 ? -1 : 1);
+    }
+  }, { passive: true });
+})();
+
+// ── Mobile IntersectionObserver for dots ──
+let mobileObserver = null;
+
+function setupMobileObserver() {
+  if (mobileObserver) mobileObserver.disconnect();
+
+  const container = document.getElementById('galleryStackContainer');
+  const dots = document.querySelectorAll('.gallery-dot');
+  if (dots.length === 0) return;
+
+  mobileObserver = new IntersectionObserver((entries) => {
+    let bestEntry = null;
+    entries.forEach(entry => {
+      if (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio) {
+        bestEntry = entry;
+      }
+    });
+    if (bestEntry && bestEntry.intersectionRatio > 0.5) {
+      const photos = container.querySelectorAll('.gallery-photo');
+      const index = Array.from(photos).indexOf(bestEntry.target);
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+  }, {
+    root: container,
+    threshold: 0.5
+  });
+
+  const currentStack = activeStack === 'A'
+    ? document.getElementById('stackA')
+    : document.getElementById('stackB');
+  currentStack.querySelectorAll('.gallery-photo').forEach(photo => {
+    mobileObserver.observe(photo);
   });
 }
 
-function setMainPhoto(src, dot) {
-  document.getElementById('mainPhoto').src = src;
-  document.querySelectorAll('.pdp-photo-dot').forEach(d => d.classList.remove('active'));
-  dot.classList.add('active');
-}
-
-// Init : afficher les photos marine au chargement
+// Init
 document.addEventListener('DOMContentLoaded', () => setColor('marine'));
 
 function setSize(btn) {
@@ -2046,21 +2221,14 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// ── Zoom photo ──
-const galleryMain = document.getElementById('galleryMain');
-galleryMain.addEventListener('click', function(e) {
-  this.classList.toggle('zoomed');
-});
-galleryMain.addEventListener('mousemove', function(e) {
-  if (!this.classList.contains('zoomed')) return;
-  const rect = this.getBoundingClientRect();
-  const x = ((e.clientX - rect.left) / rect.width) * 100;
-  const y = ((e.clientY - rect.top) / rect.height) * 100;
-  const img = this.querySelector('.pdp-photo-wrap.active img');
-  if (img) {
-    img.style.transformOrigin = x + '% ' + y + '%';
-  }
-});
 </script>
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+  <button class="lightbox-prev" id="lightboxPrev" aria-label="Photo précédente">&lsaquo;</button>
+  <button class="lightbox-next" id="lightboxNext" aria-label="Photo suivante">&rsaquo;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <span class="lightbox-counter" id="lightboxCounter"></span>
+</div>
 </body>
 </html>
