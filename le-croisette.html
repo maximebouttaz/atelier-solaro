@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Croisette — Pantalon sartorial en lin | Atelier Solaro</title>
+<meta name="description" content="Le Croisette — Pantalon sartorial taille haute en lin 330g/m², confectionné en France. Précommande ouverte, livraison été 2026. Atelier Solaro, Cannes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blanc:     #F5F0E8;
+  --creme:     #EDE6D8;
+  --or:        #C9A96E;
+  --or-pale:   #E2C98A;
+  --marine:    #1A2E42;
+  --marine-dk: #0F1C2A;
+  --terra:     #C06848;
+  --fd: 'Cormorant Garamond', Georgia, serif;
+  --fu: 'Jost', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--blanc);
+  color: var(--marine);
+  font-family: var(--fu);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ════════════════════════════════════
+   1. NAV STICKY
+   ════════════════════════════════════ */
+.pdp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(15,28,42,0.97);
+  backdrop-filter: blur(16px);
+  padding: 0 3rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(201,169,110,0.12);
+}
+
+.pdp-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.pdp-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.nav-logo-img,
+.footer-logo-img {
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.nav-logo-img { width: 32px; height: 32px; }
+.footer-logo-img { width: 28px; height: 28px; }
+
+.pdp-nav-wordmark {
+  font-family: var(--fd);
+  font-weight: 300;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--blanc);
+  text-transform: uppercase;
+}
+
+.pdp-nav-back {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+  text-decoration: none;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pdp-nav-back:hover { color: var(--or); }
+
+.pdp-nav-cta {
+  padding: 0.55rem 1.8rem;
+  background: var(--or);
+  color: var(--marine-dk);
+  font-family: var(--fu);
+  font-weight: 300;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.pdp-nav-cta:hover { background: var(--or-pale); }
+
+/* ════════════════════════════════════
+   2–3. PRODUCT LAYOUT
+   ════════════════════════════════════ */
+.pdp-main {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  min-height: calc(100vh - 56px);
+}
+
+@media (max-width: 900px) {
+  .pdp-main { grid-template-columns: 1fr; }
+}
+
+/* ── GALERIE ── */
+.pdp-gallery {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdp-gallery-main {
+  flex: 1;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+.pdp-gallery-main.color-marine {
+  background: var(--blanc);
+}
+.pdp-gallery-main.color-sable {
+  background: var(--blanc);
+}
+
+.pdp-gallery-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(201,169,110,0.05) 0%, transparent 70%);
+}
+
+.gallery-badge {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  z-index: 3;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(201,169,110,0.4);
+  color: var(--or);
+  background: rgba(15,28,42,0.5);
+  backdrop-filter: blur(8px);
+}
+
+.pdp-svg-wrap {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.25));
+  transition: filter 0.4s, opacity 0.4s;
+}
+
+/* Photo produit (remplace SVG quand dispo) */
+.pdp-photo-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.pdp-photo-wrap.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pdp-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Mini galerie photos sable */
+.pdp-photo-nav {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.pdp-photo-nav.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pdp-photo-dot {
+  width: 44px;
+  height: 44px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.6;
+  transition: all 0.3s;
+}
+
+.pdp-photo-dot.active {
+  border-color: var(--or);
+  opacity: 1;
+}
+
+.pdp-photo-dot:hover { opacity: 0.9; }
+
+.pdp-photo-dot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Silhouette pantalon */
+#pantalon-fill { transition: fill 0.5s ease; }
+#pantalon-ceinture { transition: fill 0.5s ease; }
+#pantalon-pince-l, #pantalon-pince-r { transition: stroke 0.5s ease; }
+
+.pdp-thumbs {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: rgba(0,0,0,0.03);
+}
+
+.pdp-thumb {
+  flex: 1;
+  height: 90px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  opacity: 0.6;
+}
+
+.pdp-thumb.active {
+  opacity: 1;
+  border-color: var(--or);
+}
+
+.pdp-thumb:hover { opacity: 0.9; }
+
+.pdp-thumb-marine { background: var(--marine); }
+.pdp-thumb-sable  { background: var(--creme); }
+
+.pdp-thumb-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.7);
+}
+
+/* ── INFOS PRODUIT ── */
+.pdp-info {
+  padding: 3rem 3.5rem 4rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+@media (max-width: 900px) {
+  .pdp-info { padding: 2.5rem 1.5rem 8rem; }
+}
+
+/* a) En-tete */
+.pdp-preorder-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+.pdp-product-name {
+  font-family: var(--fd);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--marine);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.pdp-product-sub {
+  font-family: var(--fd);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(26,46,66,0.45);
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+.pdp-founders {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(26,46,66,0.08);
+}
+
+.pdp-stars {
+  color: var(--or);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+.pdp-founders-text {
+  font-size: 0.7rem;
+  color: rgba(26,46,66,0.4);
+  letter-spacing: 0.05em;
+}
+
+/* b) Prix */
+.pdp-pricing {
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pdp-price-new {
+  font-family: var(--fd);
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--or);
+  line-height: 1;
+}
+
+.pdp-price-badge {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(201,169,110,0.08);
+  color: var(--or);
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(201,169,110,0.25);
+}
+
+.pdp-price-future {
+  font-size: 0.7rem;
+  color: rgba(26,46,66,0.35);
+  margin-top: 0.3rem;
+  letter-spacing: 0.03em;
+}
+
+.pdp-price-note {
+  font-size: 0.7rem;
+  color: rgba(26,46,66,0.35);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+/* c) Couleur */
+.pdp-section-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--marine);
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.pdp-section-label span { color: rgba(26,46,66,0.4); font-weight: 200; }
+
+.pdp-swatches {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.pdp-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.pdp-swatch:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+.pdp-swatch.active {
+  border-color: var(--or);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.2), 0 4px 12px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.swatch-marine { background: var(--marine); }
+.swatch-sable  { background: var(--creme); }
+
+/* d) Taille */
+.pdp-size-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.pdp-size-guide {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--terra);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.pdp-size-guide:hover { color: var(--marine); }
+
+.pdp-sizes {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.pdp-size-btn {
+  width: 52px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fu);
+  font-weight: 300;
+  font-size: 0.8rem;
+  color: var(--marine);
+  background: transparent;
+  border: 1px solid rgba(26,46,66,0.15);
+  cursor: pointer;
+  transition: all 0.25s;
+  letter-spacing: 0.05em;
+}
+
+.pdp-size-btn:hover { border-color: var(--marine); }
+
+.pdp-size-btn.active {
+  background: var(--marine);
+  color: var(--blanc);
+  border-color: var(--marine);
+}
+
+.pdp-size-note {
+  font-size: 0.65rem;
+  color: rgba(26,46,66,0.35);
+  margin-bottom: 2rem;
+  letter-spacing: 0.03em;
+}
+
+/* e) CTA */
+.pdp-cta-btn {
+  width: 100%;
+  padding: 1.15rem 2rem;
+  background: var(--or);
+  color: var(--marine-dk);
+  font-family: var(--fu);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 0.7rem;
+}
+
+.pdp-cta-btn:hover { background: var(--or-pale); transform: translateY(-1px); }
+
+.pdp-cta-secure {
+  font-size: 0.6rem;
+  color: rgba(26,46,66,0.3);
+  text-align: center;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.pdp-wishlist {
+  display: block;
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(26,46,66,0.4);
+  text-decoration: none;
+  padding: 0.5rem;
+  transition: color 0.3s;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(26,46,66,0.06);
+  padding-bottom: 2rem;
+}
+
+.pdp-wishlist:hover { color: var(--terra); }
+
+/* f) Reassurance */
+.pdp-reassurance {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(26,46,66,0.06);
+}
+
+.pdp-reas-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pdp-reas-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pdp-reas-content { }
+
+.pdp-reas-title {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--marine);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.15rem;
+}
+
+.pdp-reas-desc {
+  font-size: 0.7rem;
+  color: rgba(26,46,66,0.4);
+  letter-spacing: 0.02em;
+}
+
+/* g) Accordion */
+.pdp-accordion { }
+
+.pdp-acc-item {
+  border-bottom: 1px solid rgba(26,46,66,0.08);
+}
+
+.pdp-acc-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.3rem 0;
+  font-family: var(--fu);
+  font-weight: 300;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--marine);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.pdp-acc-header:hover { color: var(--or); }
+
+.pdp-acc-chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.3s;
+}
+
+.pdp-acc-item.open .pdp-acc-chevron { transform: rotate(180deg); }
+
+.pdp-acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.pdp-acc-item.open .pdp-acc-body { max-height: 400px; }
+
+.pdp-acc-content {
+  padding: 0 0 1.5rem;
+  font-size: 0.8rem;
+  line-height: 2;
+  color: rgba(26,46,66,0.5);
+}
+
+.pdp-acc-content strong {
+  display: block;
+  font-weight: 400;
+  color: var(--marine);
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+}
+
+.pdp-acc-content strong:first-child { margin-top: 0; }
+
+.pdp-acc-highlight {
+  margin-top: 0.8rem;
+  padding: 0.8rem 1rem;
+  background: rgba(201,169,110,0.08);
+  border-left: 2px solid var(--or);
+  font-family: var(--fd);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--or);
+  line-height: 1.6;
+}
+
+/* ════════════════════════════════════
+   4. POURQUOI LE CROISETTE
+   ════════════════════════════════════ */
+.pdp-why {
+  background: var(--marine);
+  padding: 6rem 3rem;
+}
+
+.pdp-why-title {
+  font-family: var(--fd);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 4rem;
+  color: var(--blanc);
+}
+
+.pdp-why-title em { font-style: italic; color: var(--or); }
+
+.pdp-why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) { .pdp-why-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+@media (max-width: 550px) { .pdp-why-grid { grid-template-columns: 1fr; } }
+
+.pdp-why-item {
+  text-align: center;
+}
+
+.pdp-why-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1.2rem;
+}
+
+.pdp-why-item-title {
+  font-family: var(--fd);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--blanc);
+  margin-bottom: 0.6rem;
+}
+
+.pdp-why-item-text {
+  font-size: 0.8rem;
+  line-height: 1.9;
+  color: rgba(245,240,232,0.45);
+}
+
+/* ════════════════════════════════════
+   5. GUIDE DES TAILLES
+   ════════════════════════════════════ */
+.pdp-sizes-section {
+  padding: 6rem 3rem;
+  background: var(--blanc);
+}
+
+.pdp-sizes-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) { .pdp-sizes-inner { grid-template-columns: 1fr; } }
+
+.pdp-sizes-title {
+  font-family: var(--fd);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+
+.pdp-sizes-title em { font-style: italic; color: var(--or); }
+
+.pdp-sizes-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pdp-sizes-table th {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--or);
+  text-align: left;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid rgba(26,46,66,0.1);
+  font-weight: 400;
+}
+
+.pdp-sizes-table td {
+  padding: 0.9rem 0;
+  font-size: 0.85rem;
+  color: rgba(26,46,66,0.6);
+  border-bottom: 1px solid rgba(26,46,66,0.05);
+}
+
+.pdp-sizes-table td:first-child {
+  font-family: var(--fd);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--marine);
+}
+
+.pdp-sizes-note {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  background: rgba(201,169,110,0.06);
+  border-left: 2px solid var(--or);
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: rgba(26,46,66,0.5);
+}
+
+.pdp-sizes-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ════════════════════════════════════
+   6. SOCIAL PROOF
+   ════════════════════════════════════ */
+.pdp-social {
+  background: var(--marine-dk);
+  padding: 6rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pdp-social::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(26,46,66,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(201,169,110,0.06) 0%, transparent 60%);
+}
+
+.pdp-social-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.pdp-social-title {
+  font-family: var(--fd);
+  font-style: italic;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--blanc);
+  margin-bottom: 3rem;
+}
+
+.pdp-counter-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 4rem;
+}
+
+.pdp-counter-num {
+  font-family: var(--fd);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 300;
+  color: var(--or);
+  line-height: 1;
+}
+
+.pdp-counter-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.3);
+}
+
+.pdp-testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+@media (max-width: 700px) { .pdp-testimonials { grid-template-columns: 1fr; } }
+
+.pdp-testimonial {
+  padding: 2rem 1.5rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,169,110,0.1);
+  text-align: left;
+}
+
+.pdp-testimonial-text {
+  font-family: var(--fd);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(245,240,232,0.6);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.pdp-testimonial-author {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(201,169,110,0.4);
+}
+
+.pdp-social-cta {
+  padding: 1.1rem 3rem;
+  background: var(--or);
+  color: var(--marine-dk);
+  font-family: var(--fu);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.pdp-social-cta:hover { background: var(--or-pale); transform: translateY(-1px); }
+
+/* ════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════ */
+.pdp-footer {
+  background: var(--marine);
+  padding: 5rem 3rem 3rem;
+}
+
+.pdp-footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 2rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media(max-width:800px){ .pdp-footer-top{ grid-template-columns:1fr 1fr; } }
+
+.pdp-footer-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.pdp-footer-wordmark {
+  font-family: var(--fd);
+  font-weight: 300;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  color: var(--blanc);
+  text-transform: uppercase;
+}
+
+.pdp-footer-tagline-full {
+  font-family: var(--fd);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: rgba(245,240,232,0.25);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.pdp-footer-social {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.pdp-footer-social-link {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: border-color 0.3s;
+}
+
+.pdp-footer-social-link:hover { border-color: var(--or); }
+.pdp-footer-social-link svg { width: 14px; height: 14px; }
+
+.pdp-footer-col-title {
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 1.5rem;
+}
+
+.pdp-footer-col ul { list-style: none; }
+.pdp-footer-col li { margin-bottom: 0.7rem; }
+
+.pdp-footer-col a {
+  font-size: 0.8rem;
+  color: rgba(245,240,232,0.3);
+  text-decoration: none;
+  transition: color 0.3s;
+  letter-spacing: 0.05em;
+}
+
+.pdp-footer-col a:hover { color: rgba(245,240,232,0.7); }
+
+.pdp-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pdp-footer-copy {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(245,240,232,0.15);
+}
+
+.pdp-footer-made {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(245,240,232,0.15);
+}
+
+.pdp-footer-made span { color: var(--or); }
+
+/* ── SAVOIR-FAIRE ── */
+.pdp-craft {
+  background: var(--creme);
+  padding: 6rem 3rem;
+}
+
+.pdp-craft-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pdp-craft-header {
+  margin-bottom: 4rem;
+}
+
+.pdp-craft-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--or);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.pdp-craft-title {
+  font-family: var(--fd);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--marine);
+  line-height: 1.1;
+}
+
+.pdp-craft-title em { font-style: italic; color: var(--terra); }
+
+.pdp-craft-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+}
+
+@media(max-width:800px) { .pdp-craft-grid { grid-template-columns: 1fr; } }
+
+.pdp-craft-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.pdp-craft-card-img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.pdp-craft-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(15,28,42,0.85) 0%, transparent 100%);
+}
+
+.pdp-craft-card-num {
+  font-family: var(--fd);
+  font-style: italic;
+  font-size: 1.8rem;
+  color: var(--or);
+  opacity: 0.6;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.pdp-craft-card-title {
+  font-family: var(--fd);
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--blanc);
+  margin-bottom: 0.3rem;
+}
+
+.pdp-craft-card-text {
+  font-size: 0.7rem;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.5);
+}
+
+/* ════════════════════════════════════
+   STICKY MOBILE CTA
+   ════════════════════════════════════ */
+.mobile-cta {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  background: rgba(15,28,42,0.97);
+  backdrop-filter: blur(12px);
+  padding: 0.8rem 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(201,169,110,0.15);
+}
+
+@media (max-width: 900px) {
+  .mobile-cta { display: flex; }
+}
+
+.mobile-cta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.mobile-cta-name {
+  font-family: var(--fd);
+  font-size: 1rem;
+  color: var(--blanc);
+  font-weight: 300;
+}
+
+.mobile-cta-price {
+  font-size: 0.65rem;
+  color: var(--or);
+  letter-spacing: 0.1em;
+}
+
+.mobile-cta-btn {
+  padding: 0.7rem 1.5rem;
+  background: var(--or);
+  color: var(--marine-dk);
+  font-family: var(--fu);
+  font-weight: 400;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ════════════════════════════════════
+   ANIMATIONS
+   ════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ════════════════════════════════════
+   LE LOOK — CROSS-SELL
+   ════════════════════════════════════ */
+.pdp-look {
+  background: var(--blanc);
+  padding: 6rem 3rem;
+}
+.pdp-look-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.pdp-look-header {
+  margin-bottom: 2.5rem;
+}
+.pdp-look-label {
+  display: block;
+  font-family: var(--fu);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 0.5rem;
+}
+.pdp-look-title {
+  font-family: var(--fd);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--marine);
+  line-height: 1.1;
+}
+.pdp-look-title em { color: var(--terra); font-style: italic; }
+.pdp-look-cards {
+  display: flex;
+  gap: 1.5rem;
+  max-width: 600px;
+}
+.pdp-look-card {
+  flex: 1;
+  border: 1px solid rgba(26,46,66,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.pdp-look-card[data-href] {
+  cursor: pointer;
+}
+.pdp-look-card[data-href]:hover {
+  box-shadow: 0 6px 20px rgba(26,46,66,0.12);
+}
+.pdp-look-card--current {
+  cursor: default;
+  opacity: 0.85;
+}
+.pdp-look-card-img {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pdp-look-card-here {
+  font-family: var(--fu);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.5);
+}
+.pdp-look-card-body {
+  padding: 1.2rem;
+  background: var(--blanc);
+}
+.pdp-look-card-name {
+  font-family: var(--fd);
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--marine);
+}
+.pdp-look-card-sub {
+  font-family: var(--fu);
+  font-size: 0.65rem;
+  color: rgba(26,46,66,0.45);
+  letter-spacing: 0.06em;
+  margin-top: 0.2rem;
+}
+.pdp-look-card-price {
+  font-family: var(--fu);
+  font-size: 0.8rem;
+  color: var(--or);
+  margin-top: 0.5rem;
+}
+.pdp-look-card-link {
+  display: block;
+  font-family: var(--fu);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(26,46,66,0.4);
+  margin-top: 0.4rem;
+  text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .pdp-look { padding: 4rem 1.5rem; }
+  .pdp-look-cards { flex-direction: column; max-width: 100%; }
+  .pdp-look-card-img { height: 140px; }
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+.pdp-look-total {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  border: 1px solid rgba(201,169,110,0.2);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.pdp-look-total-price {
+  font-family: var(--fd);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--or);
+}
+
+.pdp-look-total-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(26,46,66,0.4);
+}
+
+/* ── ZOOM PHOTO ── */
+.pdp-gallery-main {
+  cursor: zoom-in;
+}
+
+.pdp-gallery-main.zoomed {
+  cursor: zoom-out;
+}
+
+.pdp-gallery-main.zoomed .pdp-photo-wrap img {
+  transform: scale(2);
+  transition: transform 0.3s ease;
+}
+
+.pdp-photo-wrap img {
+  transition: transform 0.3s ease;
+  transform-origin: var(--zoom-x, center) var(--zoom-y, center);
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     1. NAV STICKY
+     ════════════════════════════════════ -->
+<nav class="pdp-nav">
+  <div class="pdp-nav-left">
+    <a href="03-landing-page.html" class="pdp-nav-logo">
+      <img src="images/logo-solaro.png" alt="Atelier Solaro" class="nav-logo-img">
+      <span class="pdp-nav-wordmark">Atelier Solaro</span>
+    </a>
+    <a href="03-landing-page.html" class="pdp-nav-back">&larr; Retour</a>
+  </div>
+  <a href="03-landing-page.html#precommande" class="pdp-nav-cta">Précommander — Prix fondateur</a>
+</nav>
+
+
+<!-- ════════════════════════════════════
+     2–3. PRODUIT : GALERIE + INFOS
+     ════════════════════════════════════ -->
+<div class="pdp-main">
+
+  <!-- GALERIE -->
+  <div class="pdp-gallery">
+    <div class="pdp-gallery-main color-marine" id="galleryMain">
+      <span class="gallery-badge">Confectionné en France</span>
+
+      <!-- Photos reelles -->
+      <div class="pdp-photo-wrap active" id="photoWrap">
+        <img id="mainPhoto" src="images/croisette-marine-terrasse.png" alt="Le Croisette — Marine Profond">
+      </div>
+
+      <!-- Navigation photos -->
+      <div class="pdp-photo-nav active" id="photoNav">
+      </div>
+
+      <div class="pdp-svg-wrap" id="svgWrap">
+        <svg width="200" height="440" viewBox="0 0 200 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ceinture taille haute avec boucle -->
+          <rect id="pantalon-ceinture" x="42" y="0" width="116" height="18" rx="2" fill="#1A2E42"/>
+          <rect x="90" y="3" width="20" height="12" rx="1.5" fill="#C9A96E" opacity="0.5"/>
+          <!-- Pattes de serrage laterales -->
+          <rect x="42" y="16" width="8" height="6" rx="1" fill="#C9A96E" opacity="0.3"/>
+          <rect x="150" y="16" width="8" height="6" rx="1" fill="#C9A96E" opacity="0.3"/>
+          <!-- Corps principal -->
+          <path id="pantalon-fill" d="M42 18 L158 18 L170 170 L156 430 L108 425 L100 190 L92 425 L44 430 L30 170 Z" fill="#1A2E42"/>
+          <!-- Pince gauche -->
+          <path id="pantalon-pince-l" d="M78 18 L75 100" stroke="rgba(201,169,110,0.2)" stroke-width="1" fill="none"/>
+          <!-- Pince droite -->
+          <path id="pantalon-pince-r" d="M122 18 L125 100" stroke="rgba(201,169,110,0.2)" stroke-width="1" fill="none"/>
+          <!-- Pli central jambe gauche -->
+          <line x1="68" y1="100" x2="75" y2="420" stroke="rgba(255,255,255,0.04)" stroke-width="0.8"/>
+          <!-- Pli central jambe droite -->
+          <line x1="132" y1="100" x2="125" y2="420" stroke="rgba(255,255,255,0.04)" stroke-width="0.8"/>
+          <!-- Poche montre -->
+          <path d="M50 30 L50 55 Q50 58 53 58 L68 58" stroke="rgba(201,169,110,0.15)" stroke-width="0.8" fill="none"/>
+          <!-- Couture laterale gauche -->
+          <path d="M48 18 C42 70 34 130 30 170" stroke="rgba(255,255,255,0.04)" stroke-width="1" fill="none"/>
+          <!-- Couture laterale droite -->
+          <path d="M152 18 C158 70 166 130 170 170" stroke="rgba(255,255,255,0.04)" stroke-width="1" fill="none"/>
+          <!-- Ourlet non fini gauche -->
+          <path d="M44 424 L44 432 L92 427 L92 419" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" fill="none" stroke-dasharray="3 2"/>
+          <!-- Ourlet non fini droit -->
+          <path d="M108 419 L108 427 L156 432 L156 424" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" fill="none" stroke-dasharray="3 2"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="pdp-thumbs">
+      <div class="pdp-thumb pdp-thumb-marine active" data-color="marine" onclick="setColor('marine')" style="padding:0;">
+        <img src="images/croisette-marine-terrasse.png" alt="Marine Profond" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;">
+      </div>
+      <div class="pdp-thumb pdp-thumb-sable" data-color="sable" onclick="setColor('sable')" style="padding:0;">
+        <img src="images/Croisette/Sable/croisette-sable-promenade.png" alt="Sable Cannes" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;">
+      </div>
+    </div>
+  </div>
+
+  <!-- INFOS -->
+  <div class="pdp-info" id="pdpInfo">
+
+    <!-- a) En-tete -->
+    <span class="pdp-preorder-label">Précommande &mdash; Livraison été 2026</span>
+    <h1 class="pdp-product-name">Le Croisette</h1>
+    <p class="pdp-product-sub">Pantalon sartorial en lin &middot; Confectionné en France</p>
+    <div class="pdp-founders">
+      <span class="pdp-stars">&starf;&starf;&starf;&starf;&starf;</span>
+      <span class="pdp-founders-text">Premier lot &mdash; soyez parmi les fondateurs</span>
+    </div>
+
+    <!-- b) Prix -->
+    <div class="pdp-pricing">
+      <span class="pdp-price-new">159&euro;</span>
+      <span class="pdp-price-badge">Prix fondateur</span>
+    </div>
+    <p class="pdp-price-future">Prix collection : 199&euro;</p>
+    <p class="pdp-price-note">Prix garanti pour les 50 premiers &middot; Paiement uniquement à l'expédition</p>
+
+    <!-- c) Couleur -->
+    <label class="pdp-section-label">Couleur &mdash; <span id="colorLabel">Marine Profond</span></label>
+    <div class="pdp-swatches">
+      <div class="pdp-swatch swatch-marine active" data-color="marine" data-name="Marine Profond" onclick="setColor('marine')"></div>
+      <div class="pdp-swatch swatch-sable" data-color="sable" data-name="Sable Cannes" onclick="setColor('sable')"></div>
+    </div>
+
+    <!-- d) Taille -->
+    <div class="pdp-size-header">
+      <label class="pdp-section-label" style="margin-bottom:0;">Taille</label>
+      <a href="#guide-tailles" class="pdp-size-guide">Guide des tailles &rarr;</a>
+    </div>
+    <div class="pdp-sizes">
+      <button class="pdp-size-btn" data-size="38" onclick="setSize(this)">38</button>
+      <button class="pdp-size-btn" data-size="40" onclick="setSize(this)">40</button>
+      <button class="pdp-size-btn" data-size="42" onclick="setSize(this)">42</button>
+      <button class="pdp-size-btn" data-size="44" onclick="setSize(this)">44</button>
+      <button class="pdp-size-btn" data-size="46" onclick="setSize(this)">46</button>
+      <button class="pdp-size-btn" data-size="48" onclick="setSize(this)">48</button>
+    </div>
+    <p class="pdp-size-note">Le mannequin porte du 42 &middot; Taille normale</p>
+
+    <!-- e) CTA -->
+    <div id="precommande-section">
+      <button class="pdp-cta-btn" onclick="handlePrecommande()">Précommander à 159&euro;</button>
+      <p class="pdp-cta-secure">Sécurisé par Stripe &middot; Débité uniquement à l'expédition</p>
+      <a href="#" class="pdp-wishlist">Ajouter à la wishlist &hearts;</a>
+    </div>
+
+    <!-- f) Reassurance -->
+    <div class="pdp-reassurance">
+      <div class="pdp-reas-item">
+        <svg class="pdp-reas-icon" viewBox="0 0 24 24" fill="none" stroke="var(--marine)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div class="pdp-reas-content">
+          <div class="pdp-reas-title">Livraison été 2026</div>
+          <div class="pdp-reas-desc">Fabriqué sur commande en France</div>
+        </div>
+      </div>
+      <div class="pdp-reas-item">
+        <svg class="pdp-reas-icon" viewBox="0 0 24 24" fill="none" stroke="var(--marine)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+        </svg>
+        <div class="pdp-reas-content">
+          <div class="pdp-reas-title">Remboursement garanti</div>
+          <div class="pdp-reas-desc">Si la collection est annulée</div>
+        </div>
+      </div>
+      <div class="pdp-reas-item">
+        <svg class="pdp-reas-icon" viewBox="0 0 24 24" fill="none" stroke="var(--marine)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <div class="pdp-reas-content">
+          <div class="pdp-reas-title">Paiement à l'expédition</div>
+          <div class="pdp-reas-desc">Aucun débit aujourd'hui</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- g) Accordion -->
+    <div class="pdp-accordion">
+      <div class="pdp-acc-item">
+        <button class="pdp-acc-header" onclick="toggleAcc(this)">
+          Composition &amp; fabrication
+          <svg class="pdp-acc-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2 4 L6 8 L10 4"/></svg>
+        </button>
+        <div class="pdp-acc-body">
+          <div class="pdp-acc-content">
+            <strong>Composition</strong>
+            Lin 100% &mdash; 330g/m&sup2;<br>
+            Lin français, tissé en Italie, confectionné en France
+            <strong>Entretien</strong>
+            Nettoyage à sec uniquement<br>
+            Repassage vapeur température moyenne
+            <div class="pdp-acc-highlight">Le même grammage que les grandes maisons sartoriales italiennes.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-acc-item">
+        <button class="pdp-acc-header" onclick="toggleAcc(this)">
+          Coupe &amp; détails
+          <svg class="pdp-acc-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2 4 L6 8 L10 4"/></svg>
+        </button>
+        <div class="pdp-acc-body">
+          <div class="pdp-acc-content">
+            <strong>Coupe</strong>
+            Taille haute &middot; Coupe droite semi-slim
+            <strong>Détails</strong>
+            Une pince &middot; Pattes de serrage latérales &middot; Poche montre &middot; Fente arrière &middot; Ourlet non fini (revers 4&ndash;5cm conseillé)
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-acc-item">
+        <button class="pdp-acc-header" onclick="toggleAcc(this)">
+          Livraison &amp; retours
+          <svg class="pdp-acc-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2 4 L6 8 L10 4"/></svg>
+        </button>
+        <div class="pdp-acc-body">
+          <div class="pdp-acc-content">
+            <strong>Précommande</strong>
+            Production démarrage juin 2026<br>
+            Livraison estimée juillet&ndash;août 2026
+            <strong>Retours</strong>
+            Retour gratuit 30 jours après réception<br>
+            Remboursement intégral garanti
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     4. POURQUOI LE CROISETTE
+     ════════════════════════════════════ -->
+<section class="pdp-why">
+  <h2 class="pdp-why-title">Pourquoi <em>Le Croisette</em></h2>
+  <div class="pdp-why-grid">
+
+    <div class="pdp-why-item reveal reveal-delay-1">
+      <svg class="pdp-why-icon" viewBox="0 0 48 48" fill="none" stroke="var(--or)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="10" y="4" width="28" height="40" rx="2"/>
+        <line x1="10" y1="14" x2="38" y2="14"/>
+        <line x1="10" y1="24" x2="38" y2="24"/>
+        <line x1="10" y1="34" x2="38" y2="34"/>
+        <text x="24" y="21" font-family="Cormorant Garamond,serif" font-size="7" fill="var(--or)" text-anchor="middle" stroke="none">330</text>
+      </svg>
+      <div class="pdp-why-item-title">Lin 330g/m&sup2;</div>
+      <p class="pdp-why-item-text">Le grammage des tailleurs italiens. Tombe droit, garde sa forme, vieillit bien.</p>
+    </div>
+
+    <div class="pdp-why-item reveal reveal-delay-2">
+      <svg class="pdp-why-icon" viewBox="0 0 48 48" fill="none" stroke="var(--or)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 44 L14 8 L34 8 L34 44"/>
+        <line x1="14" y1="8" x2="34" y2="8" stroke-width="2"/>
+        <line x1="24" y1="8" x2="23" y2="28" stroke="var(--or)" stroke-width="0.8"/>
+        <path d="M10 44 L38 44"/>
+      </svg>
+      <div class="pdp-why-item-title">Taille haute</div>
+      <p class="pdp-why-item-text">Allonge la silhouette, structure le haut du corps. La coupe qui change tout.</p>
+    </div>
+
+    <div class="pdp-why-item reveal reveal-delay-3">
+      <svg class="pdp-why-icon" viewBox="0 0 48 48" fill="none" stroke="var(--or)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="20" r="12"/>
+        <path d="M24 8 L24 2"/>
+        <path d="M12 44 L18 32 L30 32 L36 44"/>
+        <text x="24" y="24" font-family="Cormorant Garamond,serif" font-size="8" font-style="italic" fill="var(--or)" text-anchor="middle" stroke="none">IT</text>
+      </svg>
+      <div class="pdp-why-item-title">Fait en France</div>
+      <p class="pdp-why-item-text">Lin français, tissé en Italie, confectionné en France.</p>
+    </div>
+
+    <div class="pdp-why-item reveal reveal-delay-4">
+      <svg class="pdp-why-icon" viewBox="0 0 48 48" fill="none" stroke="var(--or)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="12" width="32" height="28" rx="2"/>
+        <path d="M16 12 L16 8 A8 8 0 0 1 32 8 L32 12"/>
+        <circle cx="24" cy="26" r="3" fill="var(--or)" stroke="none"/>
+        <line x1="24" y1="29" x2="24" y2="34"/>
+      </svg>
+      <div class="pdp-why-item-title">Précommande</div>
+      <p class="pdp-why-item-text">Fabriqué uniquement sur commande. Zéro surstock. Prix de lancement garanti.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     SAVOIR-FAIRE
+     ════════════════════════════════════ -->
+<section class="pdp-craft">
+  <div class="pdp-craft-inner">
+    <div class="pdp-craft-header">
+      <span class="pdp-craft-label">Savoir-faire</span>
+      <h2 class="pdp-craft-title">Trois &eacute;tapes, <em>z&eacute;ro compromis.</em></h2>
+    </div>
+    <div class="pdp-craft-grid">
+      <div class="pdp-craft-card reveal">
+        <img class="pdp-craft-card-img" src="images/tissu-lin.png" alt="Lin fran&ccedil;ais 330g">
+        <div class="pdp-craft-card-overlay">
+          <span class="pdp-craft-card-num">01</span>
+          <div class="pdp-craft-card-title">Lin 330g/m&sup2;</div>
+          <p class="pdp-craft-card-text">Le m&ecirc;me grammage que les grandes maisons sartoriales. Dense, structur&eacute;, noble.</p>
+        </div>
+      </div>
+      <div class="pdp-craft-card reveal reveal-delay-1">
+        <img class="pdp-craft-card-img" src="images/croisette-marine-detail-ceinture.png" alt="D&eacute;tails de coupe">
+        <div class="pdp-craft-card-overlay">
+          <span class="pdp-craft-card-num">02</span>
+          <div class="pdp-craft-card-title">Coupe sartoriale</div>
+          <p class="pdp-craft-card-text">Taille haute, une pince, pattes de serrage. Chaque d&eacute;tail pens&eacute; pour la silhouette.</p>
+        </div>
+      </div>
+      <div class="pdp-craft-card reveal reveal-delay-2">
+        <img class="pdp-craft-card-img" src="images/mise-en-scene-portrait.png" alt="Fabriqu&eacute; en France">
+        <div class="pdp-craft-card-overlay">
+          <span class="pdp-craft-card-num">03</span>
+          <div class="pdp-craft-card-title">Sur pr&eacute;commande</div>
+          <p class="pdp-craft-card-text">Fabriqu&eacute; uniquement sur commande. Z&eacute;ro gaspillage, prix fondateur garanti.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     5. LE LOOK
+     ════════════════════════════════════ -->
+<section class="pdp-look">
+  <div class="pdp-look-inner">
+    <div class="pdp-look-header reveal">
+      <span class="pdp-look-label">L'ensemble</span>
+      <h2 class="pdp-look-title">Porter <em>ensemble</em></h2>
+    </div>
+    <div class="pdp-look-cards">
+      <!-- Carte courant : Le Croisette -->
+      <div class="pdp-look-card pdp-look-card--current reveal reveal-delay-1">
+        <div class="pdp-look-card-img" style="position:relative;overflow:hidden;">
+          <img src="images/croisette-marine-terrasse.png" alt="Le Croisette" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;">
+          <span class="pdp-look-card-here" style="position:absolute;bottom:0.5rem;left:0.5rem;background:rgba(15,28,42,0.7);padding:0.2rem 0.6rem;backdrop-filter:blur(4px);">Vous &ecirc;tes ici</span>
+        </div>
+        <div class="pdp-look-card-body">
+          <div class="pdp-look-card-name">Le Croisette</div>
+          <div class="pdp-look-card-sub">Pantalon sartorial &middot; Lin 330g</div>
+          <div class="pdp-look-card-price">159&euro;</div>
+          <span class="pdp-look-card-link">&mdash;</span>
+        </div>
+      </div>
+      <!-- Carte lien : Le Cannes -->
+      <div class="pdp-look-card reveal reveal-delay-2" data-href="le-cannes.html">
+        <div class="pdp-look-card-img" style="background:linear-gradient(135deg, #8A9480 0%, #6B7A64 100%);"></div>
+        <div class="pdp-look-card-body">
+          <div class="pdp-look-card-name">Le Cannes</div>
+          <div class="pdp-look-card-sub">Veste sartoriale &middot; Lin 220g</div>
+          <div class="pdp-look-card-price">249&euro;</div>
+          <a class="pdp-look-card-link" href="le-cannes.html">Voir la page &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="pdp-look-total">
+      <span class="pdp-look-total-price">408&euro;</span>
+      <span class="pdp-look-total-label">L'ensemble &middot; Prix fondateur</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     6. GUIDE DES TAILLES
+     ════════════════════════════════════ -->
+<section class="pdp-sizes-section" id="guide-tailles">
+  <div class="pdp-sizes-inner reveal">
+    <div>
+      <h2 class="pdp-sizes-title">Trouver votre <em>taille</em></h2>
+      <table class="pdp-sizes-table">
+        <thead>
+          <tr>
+            <th>Taille FR</th>
+            <th>Tour de taille</th>
+            <th>Hanches</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>38</td><td>76 &ndash; 79 cm</td><td>86 &ndash; 89 cm</td></tr>
+          <tr><td>40</td><td>80 &ndash; 83 cm</td><td>90 &ndash; 93 cm</td></tr>
+          <tr><td>42</td><td>84 &ndash; 87 cm</td><td>94 &ndash; 97 cm</td></tr>
+          <tr><td>44</td><td>88 &ndash; 91 cm</td><td>98 &ndash; 101 cm</td></tr>
+          <tr><td>46</td><td>92 &ndash; 95 cm</td><td>102 &ndash; 105 cm</td></tr>
+          <tr><td>48</td><td>96 &ndash; 99 cm</td><td>106 &ndash; 109 cm</td></tr>
+        </tbody>
+      </table>
+      <div class="pdp-sizes-note">En cas de doute entre deux tailles, prenez la plus grande &mdash; le lin structure avec le port.</div>
+    </div>
+
+    <div class="pdp-sizes-illustration">
+      <svg width="180" height="360" viewBox="0 0 180 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Silhouette avec mesures -->
+        <ellipse cx="90" cy="38" rx="20" ry="26" fill="none" stroke="var(--creme)" stroke-width="1"/>
+        <!-- Torse -->
+        <path d="M70 64 L110 64 L118 150 L112 150 L108 130 L108 150 L72 150 L72 130 L68 150 L62 150 Z" fill="none" stroke="var(--creme)" stroke-width="1"/>
+        <!-- Pantalon -->
+        <path d="M62 150 L118 150 L125 240 L114 350 L95 348 L90 240 L85 348 L66 350 L55 240 Z" fill="none" stroke="var(--or)" stroke-width="1.2"/>
+        <!-- Ligne tour de taille -->
+        <line x1="30" y1="155" x2="55" y2="155" stroke="var(--terra)" stroke-width="0.8" stroke-dasharray="3 2"/>
+        <line x1="125" y1="155" x2="150" y2="155" stroke="var(--terra)" stroke-width="0.8" stroke-dasharray="3 2"/>
+        <text x="16" y="158" font-family="var(--fu)" font-size="7" fill="var(--terra)" text-anchor="middle">Taille</text>
+        <!-- Ligne hanches -->
+        <line x1="30" y1="185" x2="55" y2="185" stroke="var(--or)" stroke-width="0.8" stroke-dasharray="3 2"/>
+        <line x1="125" y1="185" x2="150" y2="185" stroke="var(--or)" stroke-width="0.8" stroke-dasharray="3 2"/>
+        <text x="164" y="188" font-family="var(--fu)" font-size="7" fill="var(--or)" text-anchor="middle">Hanches</text>
+        <!-- Fleches taille -->
+        <line x1="56" y1="148" x2="56" y2="162" stroke="var(--terra)" stroke-width="0.6"/>
+        <line x1="124" y1="148" x2="124" y2="162" stroke="var(--terra)" stroke-width="0.6"/>
+        <!-- Fleches hanches -->
+        <line x1="56" y1="178" x2="56" y2="192" stroke="var(--or)" stroke-width="0.6"/>
+        <line x1="124" y1="178" x2="124" y2="192" stroke="var(--or)" stroke-width="0.6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     7. SOCIAL PROOF
+     ════════════════════════════════════ -->
+<section class="pdp-social">
+  <div class="pdp-social-inner">
+    <h2 class="pdp-social-title reveal">Rejoindre les fondateurs</h2>
+
+    <div class="pdp-counter-wrap reveal">
+      <span class="pdp-counter-num" id="preorderCounter">0</span>
+      <span class="pdp-counter-label">précommandes</span>
+    </div>
+
+    <div class="pdp-testimonials">
+      <div class="pdp-testimonial reveal reveal-delay-1">
+        <p class="pdp-testimonial-text">&laquo; Un pantalon en lin 330g taille haute, c'est le genre de pi&egrave;ce qu'on ne trouve que chez les tailleurs italiens. L&agrave;, c'est fait en France, &agrave; un prix honn&ecirc;te. &raquo;</p>
+        <span class="pdp-testimonial-author">&mdash; Antoine L., Nice</span>
+      </div>
+      <div class="pdp-testimonial reveal reveal-delay-2">
+        <p class="pdp-testimonial-text">&laquo; J'ai vu les &eacute;chantillons de tissu. Le grammage est s&eacute;rieux, c'est du vrai lin sartorial. Pr&eacute;command&eacute; en marine et sable. &raquo;</p>
+        <span class="pdp-testimonial-author">&mdash; Pierre D., Marseille</span>
+      </div>
+      <div class="pdp-testimonial reveal reveal-delay-3">
+        <p class="pdp-testimonial-text">&laquo; Enfin une marque fran&ccedil;aise qui propose du sur-mesure accessible. Les d&eacute;tails de coupe sont impeccables. &raquo;</p>
+        <span class="pdp-testimonial-author">&mdash; Nicolas M., Cannes</span>
+      </div>
+    </div>
+
+    <a href="03-landing-page.html#precommande" class="pdp-social-cta">Précommander à 159&euro;</a>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     8. FOOTER
+     ════════════════════════════════════ -->
+<footer class="pdp-footer">
+  <div class="pdp-footer-top">
+    <div>
+      <div class="pdp-footer-brand-wrap">
+        <img src="images/logo-solaro.png" alt="Atelier Solaro" class="footer-logo-img">
+        <span class="pdp-footer-wordmark">Atelier Solaro</span>
+      </div>
+      <p class="pdp-footer-tagline-full">&ldquo;Taill&eacute; pour vivre,<br>pas pour para&icirc;tre.&rdquo;</p>
+      <div class="pdp-footer-social">
+        <a href="#" class="pdp-footer-social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,240,232,0.4)" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="rgba(245,240,232,0.4)" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="pdp-footer-col">
+      <div class="pdp-footer-col-title">Collection</div>
+      <ul>
+        <li><a href="le-cannes.html">Le Cannes</a></li>
+        <li><a href="le-croisette.html">Le Croisette</a></li>
+        <li><a href="03-landing-page.html#matieres">Mati&egrave;res</a></li>
+      </ul>
+    </div>
+
+    <div class="pdp-footer-col">
+      <div class="pdp-footer-col-title">Atelier</div>
+      <ul>
+        <li><a href="03-landing-page.html">Notre histoire</a></li>
+        <li><a href="#">Fabrication</a></li>
+        <li><a href="#">Presse</a></li>
+      </ul>
+    </div>
+
+    <div class="pdp-footer-col">
+      <div class="pdp-footer-col-title">Service</div>
+      <ul>
+        <li><a href="#guide-tailles">Guide des tailles</a></li>
+        <li><a href="#">Livraison &amp; retours</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pdp-footer-bottom">
+    <span class="pdp-footer-copy">&copy; 2026 Atelier Solaro &mdash; Tous droits r&eacute;serv&eacute;s</span>
+    <span class="pdp-footer-made">Cannes &middot; <span>C&ocirc;te d'Azur</span></span>
+  </div>
+</footer>
+
+
+<!-- STICKY MOBILE CTA -->
+<div class="mobile-cta">
+  <div class="mobile-cta-info">
+    <span class="mobile-cta-name">Le Croisette</span>
+    <span class="mobile-cta-price">159&euro; au lieu de 199&euro;</span>
+  </div>
+  <a href="03-landing-page.html#precommande" class="mobile-cta-btn">Précommander &rarr;</a>
+</div>
+
+
+<script>
+// ── Couleur config ──
+const colors = {
+  marine: {
+    name: 'Marine Profond',
+    fill: '#1A2E42',
+    ceinture: '#1A2E42',
+    pince: 'rgba(201,169,110,0.2)',
+    galleryClass: 'color-marine',
+    photos: [
+      { src: 'images/croisette-marine-terrasse.png', alt: 'Vue complète — Terrasse Riviera' },
+      { src: 'images/croisette-marine-port.png', alt: 'Port — Golden hour' },
+      { src: 'images/croisette-marine-detail-ceinture.png', alt: 'Détail ceinture taille haute' },
+      { src: 'images/croisette-marine-detail-dos2.png', alt: 'Détail dos — poche et boucle' }
+    ]
+  },
+  sable: {
+    name: 'Sable Cannes',
+    fill: '#EDE6D8',
+    ceinture: '#EDE6D8',
+    pince: 'rgba(26,46,66,0.15)',
+    galleryClass: 'color-sable',
+    photos: [
+      { src: 'images/Croisette/Sable/croisette-sable-promenade.png', alt: 'Promenade de la Croisette' },
+      { src: 'images/Croisette/Sable/croisette-sable-detail-ceinture.png', alt: 'Détail ceinture taille haute' },
+      { src: 'images/Croisette/Sable/croisette-sable-detail-lateral.png', alt: 'Détail latéral — boucle et pinces' },
+      { src: 'images/Croisette/Sable/croisette-sable-detail-jambes.png', alt: 'Détail tombée et revers' }
+    ]
+  }
+};
+
+let currentColor = 'marine';
+let selectedSize = null;
+
+function setColor(color) {
+  currentColor = color;
+  const c = colors[color];
+  const gallery = document.getElementById('galleryMain');
+  const svgWrap = document.getElementById('svgWrap');
+  const photoWrap = document.getElementById('photoWrap');
+  const photoNav = document.getElementById('photoNav');
+
+  if (c.photos) {
+    // Couleur avec photos : afficher photos, cacher SVG
+    svgWrap.style.opacity = '0';
+    photoWrap.classList.add('active');
+    photoNav.classList.add('active');
+    document.getElementById('mainPhoto').src = c.photos[0].src;
+    document.getElementById('mainPhoto').alt = 'Le Croisette — ' + c.name;
+    // Generer les dots
+    photoNav.innerHTML = c.photos.map((p, i) =>
+      '<div class="pdp-photo-dot' + (i === 0 ? ' active' : '') + '" onclick="setMainPhoto(\'' + p.src + '\', this)">' +
+      '<img src="' + p.src + '" alt="' + p.alt + '">' +
+      '</div>'
+    ).join('');
+  } else {
+    // Couleur sans photos : SVG
+    svgWrap.style.opacity = '1';
+    photoWrap.classList.remove('active');
+    photoNav.classList.remove('active');
+    document.getElementById('pantalon-fill').setAttribute('fill', c.fill);
+    document.getElementById('pantalon-ceinture').setAttribute('fill', c.ceinture);
+    document.getElementById('pantalon-pince-l').setAttribute('stroke', c.pince);
+    document.getElementById('pantalon-pince-r').setAttribute('stroke', c.pince);
+  }
+
+  gallery.className = 'pdp-gallery-main ' + c.galleryClass;
+  document.getElementById('colorLabel').textContent = c.name;
+
+  document.querySelectorAll('.pdp-swatch').forEach(s => {
+    s.classList.toggle('active', s.dataset.color === color);
+  });
+  document.querySelectorAll('.pdp-thumb').forEach(t => {
+    t.classList.toggle('active', t.dataset.color === color);
+  });
+}
+
+function setMainPhoto(src, dot) {
+  document.getElementById('mainPhoto').src = src;
+  document.querySelectorAll('.pdp-photo-dot').forEach(d => d.classList.remove('active'));
+  dot.classList.add('active');
+}
+
+// Init : afficher les photos marine au chargement
+document.addEventListener('DOMContentLoaded', () => setColor('marine'));
+
+function setSize(btn) {
+  selectedSize = btn.dataset.size;
+  document.querySelectorAll('.pdp-size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function handlePrecommande() {
+  if (!selectedSize) {
+    document.querySelectorAll('.pdp-size-btn').forEach(b => {
+      b.style.borderColor = 'var(--terra)';
+      setTimeout(() => { b.style.borderColor = ''; }, 1500);
+    });
+    return;
+  }
+  window.location.href = '03-landing-page.html#precommande';
+}
+
+// ── Accordion ──
+function toggleAcc(header) {
+  const item = header.parentElement;
+  const wasOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.pdp-acc-item').forEach(i => i.classList.remove('open'));
+  // Toggle
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── Counter animation ──
+function animateCounter() {
+  const el = document.getElementById('preorderCounter');
+  const target = 47;
+  let current = 0;
+  const duration = 1500;
+  const step = duration / target;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const interval = setInterval(() => {
+          current++;
+          el.textContent = current;
+          if (current >= target) clearInterval(interval);
+        }, step);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  observer.observe(el);
+}
+
+animateCounter();
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Le Look — navigation au clic sur carte autre produit
+document.querySelectorAll('.pdp-look-card[data-href]').forEach(card => {
+  card.addEventListener('click', () => {
+    window.location.href = card.dataset.href;
+  });
+});
+
+// ── Scroll reveal ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── Zoom photo ──
+const galleryMain = document.getElementById('galleryMain');
+galleryMain.addEventListener('click', function(e) {
+  this.classList.toggle('zoomed');
+});
+galleryMain.addEventListener('mousemove', function(e) {
+  if (!this.classList.contains('zoomed')) return;
+  const rect = this.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * 100;
+  const y = ((e.clientY - rect.top) / rect.height) * 100;
+  const img = this.querySelector('.pdp-photo-wrap.active img');
+  if (img) {
+    img.style.transformOrigin = x + '% ' + y + '%';
+  }
+});
+</script>
+</body>
+</html>

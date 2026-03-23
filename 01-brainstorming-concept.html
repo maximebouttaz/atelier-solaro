@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Solaro — Brainstorming & Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sand: #E8DDD0;
+    --linen: #F4EFE8;
+    --navy: #1C2B3A;
+    --terracotta: #C4714A;
+    --gold: #B8965A;
+    --sea: #4A7C8E;
+    --cream: #FAF7F2;
+    --dark: #0F1A24;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--navy);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(74,124,142,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(184,150,90,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, rgba(28,43,58,0.9) 0%, var(--dark) 100%);
+  }
+
+  /* Animated light ray */
+  .hero-ray {
+    position: absolute;
+    width: 1px;
+    height: 60%;
+    top: 0;
+    left: 50%;
+    background: linear-gradient(to bottom, transparent, rgba(184,150,90,0.4), transparent);
+    animation: rayMove 8s ease-in-out infinite;
+    transform-origin: top center;
+  }
+
+  @keyframes rayMove {
+    0%, 100% { transform: translateX(-200px) rotate(-5deg); opacity: 0.3; }
+    50% { transform: translateX(200px) rotate(5deg); opacity: 0.7; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(4rem, 10vw, 9rem);
+    color: var(--linen);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(232,221,208,0.6);
+    letter-spacing: 0.05em;
+    margin-bottom: 4rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 4rem;
+    opacity: 0;
+    animation: expandLine 1s 1.2s forwards;
+  }
+
+  @keyframes expandLine {
+    from { width: 0; opacity: 0; }
+    to { width: 40px; opacity: 1; }
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.8s forwards;
+  }
+
+  .hero-scroll span {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: rgba(184,150,90,0.6);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 7rem 2rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .label {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3rem;
+    display: block;
+  }
+
+  /* ── BRAND NAMES ── */
+  .names-section {
+    background: var(--cream);
+  }
+
+  .names-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--navy);
+    max-width: 600px;
+    margin-bottom: 5rem;
+  }
+
+  .names-intro em { font-style: italic; color: var(--terracotta); }
+
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .name-card {
+    background: var(--linen);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+
+  .name-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+
+  .name-card:hover::before { height: 100%; }
+  .name-card:hover { background: var(--sand); transform: translateY(-2px); }
+
+  .name-number {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .name-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .name-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .name-desc {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: rgba(28,43,58,0.65);
+    font-weight: 300;
+  }
+
+  .name-mood {
+    margin-top: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--sea);
+    border-top: 1px solid rgba(28,43,58,0.1);
+    padding-top: 1rem;
+  }
+
+  /* ── UNIVERSE ── */
+  .universe-section {
+    background: var(--navy);
+    color: var(--linen);
+  }
+
+  .universe-section .label { color: rgba(184,150,90,0.7); }
+
+  .universe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) { .universe-grid { grid-template-columns: 1fr; } }
+
+  .universe-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: var(--linen);
+  }
+
+  .universe-title em { font-style: italic; color: var(--gold); }
+
+  .universe-text {
+    font-size: 0.9rem;
+    line-height: 2;
+    color: rgba(244,239,232,0.6);
+    margin-bottom: 3rem;
+  }
+
+  .universe-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .pillar {
+    padding: 1.8rem 2rem;
+    background: rgba(255,255,255,0.04);
+    border-left: 1px solid rgba(184,150,90,0.2);
+    transition: all 0.3s;
+  }
+
+  .pillar:hover {
+    background: rgba(255,255,255,0.07);
+    border-left-color: var(--gold);
+  }
+
+  .pillar-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .pillar-text {
+    font-size: 0.85rem;
+    color: rgba(244,239,232,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── PRODUCT LINE ── */
+  .products-section {
+    background: var(--sand);
+  }
+
+  .products-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 4rem;
+    line-height: 1.25;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  @media (max-width: 700px) { .products-grid { grid-template-columns: 1fr; } }
+
+  .product-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    position: relative;
+  }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-visual {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 1rem;
+  }
+
+  /* SVG silhouette-style pants illustrations */
+  .pant-shape {
+    width: 80px;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.08));
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .product-subtitle {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .product-desc {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: rgba(28,43,58,0.6);
+  }
+
+  .product-price {
+    margin-top: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    font-weight: 400;
+  }
+
+  /* ── PALETTE ── */
+  .palette-section {
+    background: var(--cream);
+    padding-top: 5rem;
+    padding-bottom: 7rem;
+  }
+
+  .palette-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+
+  .palette-swatches {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .swatch {
+    flex: 1;
+    min-width: 80px;
+    height: 140px;
+    position: relative;
+    transition: flex 0.4s ease;
+  }
+
+  .swatch:hover { flex: 2.5; }
+
+  .swatch-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.8rem;
+  }
+
+  .swatch-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .swatch:hover .swatch-label { opacity: 1; }
+
+  .swatch--blanc { background: #F5F0EA; }
+  .swatch--blanc .swatch-label { color: var(--navy); }
+  .swatch--sable { background: #D4C4A8; }
+  .swatch--sable .swatch-label { color: var(--navy); }
+  .swatch--lin { background: #B8A98A; }
+  .swatch--lin .swatch-label { color: white; }
+  .swatch--marine { background: #1C3A5E; }
+  .swatch--marine .swatch-label { color: rgba(255,255,255,0.8); }
+  .swatch--terracotta { background: #C4714A; }
+  .swatch--terracotta .swatch-label { color: white; }
+  .swatch--sauge { background: #7A8C72; }
+  .swatch--sauge .swatch-label { color: white; }
+  .swatch--azur { background: #4A7C8E; }
+  .swatch--azur .swatch-label { color: white; }
+
+  .materials {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .material-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .material-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+  }
+
+  .material-desc {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: rgba(28,43,58,0.5);
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER/MOOD ── */
+  .mood-section {
+    background: var(--dark);
+    padding: 7rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mood-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 30% 100%, rgba(74,124,142,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 80% 0%, rgba(196,113,74,0.1) 0%, transparent 60%);
+  }
+
+  .mood-content { position: relative; z-index: 1; }
+
+  .mood-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--linen);
+    font-weight: 300;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    line-height: 1.3;
+  }
+
+  .mood-quote em { color: var(--gold); font-style: normal; }
+
+  .mood-attr {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(184,150,90,0.5);
+  }
+
+  .next-steps {
+    margin-top: 5rem;
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .step-btn {
+    padding: 1rem 2.5rem;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .step-btn--primary {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  .step-btn--primary:hover { background: var(--linen); }
+
+  .step-btn--ghost {
+    background: transparent;
+    color: rgba(244,239,232,0.5);
+    border: 1px solid rgba(184,150,90,0.3);
+  }
+
+  .step-btn--ghost:hover {
+    color: var(--linen);
+    border-color: var(--gold);
+  }
+
+  /* ── TAGLINES ── */
+  .tagline-section {
+    background: var(--linen);
+    padding: 5rem 2rem;
+  }
+
+  .taglines-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+  }
+
+  .tagline-item { }
+
+  .tagline-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .tagline-context {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ray"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Brainstorming & Concept — Cannes / Côte d'Azur</span>
+    <h1 class="hero-title">Atelier<br><em>Solaro.</em></h1>
+    <p class="hero-sub">Pantalons & costumes — classe décontractée, faits pour vivre</p>
+    <div class="hero-divider"></div>
+  </div>
+  <div class="hero-scroll">
+    <span>Explorer</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- BRAND NAMES -->
+<section class="names-section">
+  <div class="container">
+    <span class="label">01 — Directions de noms</span>
+    <h2 class="names-intro">Cinq noms, cinq <em>caractères</em>. Un seul s'imposera.</h2>
+
+    <div class="names-grid">
+
+      <div class="name-card">
+        <span class="name-number">N°01</span>
+        <div class="name-main">LEVANT</div>
+        <span class="name-tag">Poétique · Méditerranéen</span>
+        <p class="name-desc">Du vent du levant qui balaie la Méditerranée. Évoque l'Orient, la brise marine, le voyage — sans être explicite. Court, percutant, mémorable.</p>
+        <p class="name-mood">"Le vent venu de là-bas"</p>
+      </div>
+
+      <div class="name-card">
+        <span class="name-number">N°02</span>
+        <div class="name-main">MISTRAL</div>
+        <span class="name-tag">Fort · Reconnaissable</span>
+        <p class="name-desc">Le vent du sud par excellence. Ancré dans le terroir provençal mais universel. Fort en sonorité, facile à retenir, lisible en anglais. Évoque à la fois force et liberté.</p>
+        <p class="name-mood">"Né dans la bourrasque, habillé pour durer"</p>
+      </div>
+
+      <div class="name-card">
+        <span class="name-number">N°03</span>
+        <div class="name-main">BAIA</div>
+        <span class="name-tag">Doux · International</span>
+        <p class="name-desc">« Baie » en italien et portugais. Cannes, c'est une baie. Prononciation souple, élégant, fonctionne à l'international. Ambiance Riviera sans être cliché.</p>
+        <p class="name-mood">"Baigné de lumière, taillé pour la terrasse"</p>
+      </div>
+
+      <div class="name-card">
+        <span class="name-number">N°04</span>
+        <div class="name-main">PORTO</div>
+        <span class="name-tag">Premium · Accessible</span>
+        <p class="name-desc">Évoque les ports, la chaleur, la noblesse sans prétention. Sonne luxe mais reste abordable en image. Très fort visuellement pour un logo. Universel.</p>
+        <p class="name-mood">"L'élégance des villes qui regardent la mer"</p>
+      </div>
+
+      <div class="name-card">
+        <span class="name-number">N°05</span>
+        <div class="name-main">SOLARO</div>
+        <span class="name-tag">Unique · Lifestyle</span>
+        <p class="name-desc">Contraction de « solaire » et du suffixe méditerranéen. Référence directe au tissu solaro, traditionnel des tailleurs napolitains. Identitaire, différenciant, ancré dans le vêtement.</p>
+        <p class="name-mood">"Taillé dans la lumière du matin"</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSE -->
+<section class="universe-section">
+  <div class="container">
+    <span class="label">02 — Univers de marque</span>
+    <div class="universe-grid">
+      <div>
+        <h2 class="universe-title">Le <em>costume</em> qui vit avec toi</h2>
+        <p class="universe-text">
+          Pas une marque de luxe inaccessible. Pas du fast-fashion sans âme. Une marque pour l'homme du sud — ou celui qui rêve du sud. Qui va au marché le matin, en terrasse l'après-midi, en dîner le soir. Le même pantalon. La même allure.
+        </p>
+        <p class="universe-text">
+          Cannes, c'est des hommes bien mis sans en faire trop. Un lin froissé qui a du caractère. Une couleur sable qui prend le soleil. Un costume porté sans cravate, fenêtres ouvertes.
+        </p>
+      </div>
+      <div class="universe-right">
+        <div class="pillar">
+          <div class="pillar-title">Territoire</div>
+          <div class="pillar-text">La Riviera française — Cannes, Antibes, Nice. Le quotidien avec du style, jamais l'esbroufe.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Homme cible</div>
+          <div class="pillar-text">25–45 ans. Actif, curieux, qui soigne son image sans y passer des heures. Budget raisonnable, goût affirmé.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Promesse</div>
+          <div class="pillar-text">Des coupes qui tiennent sans contraindre. Des matières légères qui respirent. Un prix honnête pour un vrai vêtement.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Ton</div>
+          <div class="pillar-text">Direct, chaleureux, sans fioriture. Pas de "savoir-faire artisanal depuis 1842". Juste du vêtement bien fait, bien dit.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Canaux</div>
+          <div class="pillar-text">D-to-C via Shopify. Instagram & TikTok axés lifestyle. Pop-ups saisonniers sur la Côte.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <div class="container">
+    <span class="label">03 — Gamme produit initiale</span>
+    <h2 class="products-intro">Trois silhouettes. Une cohérence.</h2>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-visual" style="background: linear-gradient(160deg, #EAE0D2 0%, #D4C4A8 100%);">
+            <svg class="pant-shape" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 0 L60 0 L65 60 L55 120 L40 118 L40 60 L40 118 L25 120 L15 60 Z" fill="#B8A98A" opacity="0.9"/>
+              <path d="M20 0 L60 0" stroke="#1C2B3A" stroke-width="0.5" opacity="0.3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="product-name">Le Riviera</div>
+        <span class="product-subtitle">Pantalon large · taille haute</span>
+        <p class="product-desc">Lin et coton mélangés. Coupe ample mais structurée, taille haute, tombé parfait. La pièce centrale de la garde-robe.</p>
+        <div class="product-price">79 – 99 €</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-visual" style="background: linear-gradient(160deg, #1C3A5E 0%, #0F1A24 100%);">
+            <svg class="pant-shape" viewBox="0 0 80 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="22" y="0" width="36" height="8" fill="#2A4A6E" rx="2"/>
+              <path d="M22 8 L58 8 L63 65 L52 130 L40 128 L40 65 L40 128 L28 130 L17 65 Z" fill="#1C3A5E" opacity="0.95"/>
+              <line x1="40" y1="8" x2="40" y2="65" stroke="#4A7C8E" stroke-width="0.5" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="product-name">Le Croisette</div>
+        <span class="product-subtitle">Costume 2 pièces · coupe slim</span>
+        <p class="product-desc">Veste et pantalon assortis en coton stretch léger. Droit mais pas étroit. Se porte en entier ou séparé. Marine ou beige sable.</p>
+        <div class="product-price">159 – 199 €</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-visual" style="background: linear-gradient(160deg, #C4A882 0%, #A89070 100%);">
+            <svg class="pant-shape" viewBox="0 0 80 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M25 0 L55 0 L58 45 L62 115 L45 113 L40 55 L35 113 L18 115 L22 45 Z" fill="#8C7055" opacity="0.9"/>
+              <path d="M30 0 C30 0 28 20 25 45" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+              <path d="M50 0 C50 0 52 20 55 45" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+            </svg>
+          </div>
+        </div>
+        <div class="product-name">Le Mistral</div>
+        <span class="product-subtitle">Chino structuré · polyvalent</span>
+        <p class="product-desc">Entre le pantalon habillé et le chino. Coupe droite légèrement fuselée à la cheville. Camel, terracotta, sauge — les couleurs du sud.</p>
+        <div class="product-price">69 – 89 €</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PALETTE -->
+<section class="palette-section">
+  <div class="container">
+    <span class="label">04 — Palette couleurs & matières</span>
+    <h2 class="palette-title">La couleur du sud, <em>disciplinée</em>.</h2>
+
+    <div class="palette-swatches">
+      <div class="swatch swatch--blanc">
+        <div class="swatch-inner">
+          <div class="swatch-label" style="color: #1C2B3A;">Blanc<br>Jasmin</div>
+        </div>
+      </div>
+      <div class="swatch swatch--sable">
+        <div class="swatch-inner">
+          <div class="swatch-label">Sable<br>Cannes</div>
+        </div>
+      </div>
+      <div class="swatch swatch--lin">
+        <div class="swatch-inner">
+          <div class="swatch-label">Lin<br>Naturel</div>
+        </div>
+      </div>
+      <div class="swatch swatch--marine">
+        <div class="swatch-inner">
+          <div class="swatch-label">Marine<br>Profond</div>
+        </div>
+      </div>
+      <div class="swatch swatch--terracotta">
+        <div class="swatch-inner">
+          <div class="swatch-label">Terracotta<br>Provençal</div>
+        </div>
+      </div>
+      <div class="swatch swatch--sauge">
+        <div class="swatch-inner">
+          <div class="swatch-label">Sauge<br>Garrigue</div>
+        </div>
+      </div>
+      <div class="swatch swatch--azur">
+        <div class="swatch-inner">
+          <div class="swatch-label">Azur<br>Méditerranée</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="materials">
+      <div class="material-item">
+        <div class="material-name">Lin lavé</div>
+        <div class="material-desc">Été principal · respirant · froissé chic</div>
+      </div>
+      <div class="material-item">
+        <div class="material-name">Coton stretch</div>
+        <div class="material-desc">Polyvalent · confort toute journée</div>
+      </div>
+      <div class="material-item">
+        <div class="material-name">Lin / coton 55/45</div>
+        <div class="material-desc">Équilibre structure & légèreté</div>
+      </div>
+      <div class="material-item">
+        <div class="material-name">Seersucker</div>
+        <div class="material-desc">Signature été · texture aérée</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINES -->
+<section class="tagline-section">
+  <div class="container">
+    <span class="label">05 — Directions de tagline</span>
+    <div class="taglines-grid">
+      <div class="tagline-item">
+        <p class="tagline-text">"Né à l'ombre des palmiers."</p>
+        <span class="tagline-context">Poétique · Lieu · Lifestyle</span>
+      </div>
+      <div class="tagline-item">
+        <p class="tagline-text">"Habillé pour vivre."</p>
+        <span class="tagline-context">Direct · Fonctionnel · Moderne</span>
+      </div>
+      <div class="tagline-item">
+        <p class="tagline-text">"L'élégance sans effort."</p>
+        <span class="tagline-context">Aspirationnel · Accessible</span>
+      </div>
+      <div class="tagline-item">
+        <p class="tagline-text">"Du sud, pour toujours."</p>
+        <span class="tagline-context">Identitaire · Court · Mémorable</span>
+      </div>
+      <div class="tagline-item">
+        <p class="tagline-text">"Bien mis. Pas trop."</p>
+        <span class="tagline-context">Décalé · Humain · Différenciant</span>
+      </div>
+      <div class="tagline-item">
+        <p class="tagline-text">"Pour l'homme qui préfère vivre."</p>
+        <span class="tagline-context">Anti-luxe · Lifestyle first</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOOD FOOTER -->
+<section class="mood-section">
+  <div class="mood-bg"></div>
+  <div class="container">
+    <div class="mood-content">
+      <p class="mood-quote">"Une marque pour l'homme qui sait que <em>bien s'habiller</em>, c'est d'abord ne plus y penser."</p>
+      <p class="mood-attr">— Direction créative / Concept 2025</p>
+
+      <div class="next-steps">
+        <a href="#" class="step-btn step-btn--primary">Choisir un nom →</a>
+        <a href="#" class="step-btn step-btn--ghost">Créer le logo</a>
+        <a href="#" class="step-btn step-btn--ghost">Ouvrir la Shopify</a>
+        <a href="#" class="step-btn step-btn--ghost">Trouver le fournisseur</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
