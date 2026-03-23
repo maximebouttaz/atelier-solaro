@@ -724,59 +724,6 @@ body {
   line-height: 1.6;
 }
 
-/* ════════════════════════════════════
-   4. POURQUOI LE CROISETTE
-   ════════════════════════════════════ */
-.pdp-why {
-  background: var(--marine);
-  padding: 6rem 3rem;
-}
-
-.pdp-why-title {
-  font-family: var(--fd);
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 300;
-  text-align: center;
-  margin-bottom: 4rem;
-  color: var(--blanc);
-}
-
-.pdp-why-title em { font-style: italic; color: var(--or); }
-
-.pdp-why-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 3rem;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-@media (max-width: 900px) { .pdp-why-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
-@media (max-width: 550px) { .pdp-why-grid { grid-template-columns: 1fr; } }
-
-.pdp-why-item {
-  text-align: center;
-}
-
-.pdp-why-icon {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 1.2rem;
-}
-
-.pdp-why-item-title {
-  font-family: var(--fd);
-  font-size: 1.2rem;
-  font-weight: 400;
-  color: var(--blanc);
-  margin-bottom: 0.6rem;
-}
-
-.pdp-why-item-text {
-  font-size: 0.8rem;
-  line-height: 1.9;
-  color: rgba(245,240,232,0.45);
-}
 
 /* ════════════════════════════════════
    5. GUIDE DES TAILLES
@@ -1107,11 +1054,11 @@ body {
 
 .pdp-craft-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 2rem;
 }
 
-@media(max-width:800px) { .pdp-craft-grid { grid-template-columns: 1fr; } }
+@media(max-width:600px) { .pdp-craft-grid { grid-template-columns: 1fr; } }
 
 .pdp-craft-card {
   position: relative;
@@ -1773,61 +1720,6 @@ body {
 </div>
 
 
-<!-- ════════════════════════════════════
-     4. POURQUOI LE CROISETTE
-     ════════════════════════════════════ -->
-<section class="pdp-why">
-  <h2 class="pdp-why-title">Pourquoi <em>Le Croisette</em></h2>
-  <div class="pdp-why-grid">
-
-    <div class="pdp-why-item reveal reveal-delay-1">
-      <svg class="pdp-why-icon" viewBox="0 0 48 48" fill="none" stroke="var(--or)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="10" y="4" width="28" height="40" rx="2"/>
-        <line x1="10" y1="14" x2="38" y2="14"/>
-        <line x1="10" y1="24" x2="38" y2="24"/>
-        <line x1="10" y1="34" x2="38" y2="34"/>
-        <text x="24" y="21" font-family="Cormorant Garamond,serif" font-size="7" fill="var(--or)" text-anchor="middle" stroke="none">330</text>
-      </svg>
-      <div class="pdp-why-item-title">Lin 330g/m&sup2;</div>
-      <p class="pdp-why-item-text">Le grammage des tailleurs italiens. Tombe droit, garde sa forme, vieillit bien.</p>
-    </div>
-
-    <div class="pdp-why-item reveal reveal-delay-2">
-      <svg class="pdp-why-icon" viewBox="0 0 48 48" fill="none" stroke="var(--or)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 44 L14 8 L34 8 L34 44"/>
-        <line x1="14" y1="8" x2="34" y2="8" stroke-width="2"/>
-        <line x1="24" y1="8" x2="23" y2="28" stroke="var(--or)" stroke-width="0.8"/>
-        <path d="M10 44 L38 44"/>
-      </svg>
-      <div class="pdp-why-item-title">Taille haute</div>
-      <p class="pdp-why-item-text">Allonge la silhouette, structure le haut du corps. La coupe qui change tout.</p>
-    </div>
-
-    <div class="pdp-why-item reveal reveal-delay-3">
-      <svg class="pdp-why-icon" viewBox="0 0 48 48" fill="none" stroke="var(--or)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="24" cy="20" r="12"/>
-        <path d="M24 8 L24 2"/>
-        <path d="M12 44 L18 32 L30 32 L36 44"/>
-        <text x="24" y="24" font-family="Cormorant Garamond,serif" font-size="8" font-style="italic" fill="var(--or)" text-anchor="middle" stroke="none">IT</text>
-      </svg>
-      <div class="pdp-why-item-title">Fait en France</div>
-      <p class="pdp-why-item-text">Lin français, tissé en Italie, confectionné en France.</p>
-    </div>
-
-    <div class="pdp-why-item reveal reveal-delay-4">
-      <svg class="pdp-why-icon" viewBox="0 0 48 48" fill="none" stroke="var(--or)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="8" y="12" width="32" height="28" rx="2"/>
-        <path d="M16 12 L16 8 A8 8 0 0 1 32 8 L32 12"/>
-        <circle cx="24" cy="26" r="3" fill="var(--or)" stroke="none"/>
-        <line x1="24" y1="29" x2="24" y2="34"/>
-      </svg>
-      <div class="pdp-why-item-title">Précommande</div>
-      <p class="pdp-why-item-text">Fabriqué uniquement sur commande. Zéro surstock. Prix de lancement garanti.</p>
-    </div>
-
-  </div>
-</section>
-
 
 <!-- ════════════════════════════════════
      SAVOIR-FAIRE
@@ -1836,7 +1728,7 @@ body {
   <div class="pdp-craft-inner">
     <div class="pdp-craft-header">
       <span class="pdp-craft-label">Savoir-faire</span>
-      <h2 class="pdp-craft-title">Trois &eacute;tapes, <em>z&eacute;ro compromis.</em></h2>
+      <h2 class="pdp-craft-title">Chaque d&eacute;tail, <em>une intention.</em></h2>
     </div>
     <div class="pdp-craft-grid">
       <div class="pdp-craft-card reveal">
@@ -1859,8 +1751,16 @@ body {
         <img class="pdp-craft-card-img" src="images/mise-en-scene-portrait.png" alt="Fabriqu&eacute; en France">
         <div class="pdp-craft-card-overlay">
           <span class="pdp-craft-card-num">03</span>
-          <div class="pdp-craft-card-title">Sur pr&eacute;commande</div>
-          <p class="pdp-craft-card-text">Fabriqu&eacute; uniquement sur commande. Z&eacute;ro gaspillage, prix fondateur garanti.</p>
+          <div class="pdp-craft-card-title">La main de l'atelier</div>
+          <p class="pdp-craft-card-text">Assembl&eacute; en France, pi&egrave;ce par pi&egrave;ce. Le geste de l'artisan derri&egrave;re chaque couture.</p>
+        </div>
+      </div>
+      <div class="pdp-craft-card reveal reveal-delay-3">
+        <img class="pdp-craft-card-img" src="images/detail-couture.png" alt="Pens&eacute; pour durer">
+        <div class="pdp-craft-card-overlay">
+          <span class="pdp-craft-card-num">04</span>
+          <div class="pdp-craft-card-title">Pens&eacute; pour durer</div>
+          <p class="pdp-craft-card-text">Le lin se patine, s'adoucit, s'am&eacute;liore avec le temps. Une pi&egrave;ce qui vieillit mieux que vous.</p>
         </div>
       </div>
     </div>
@@ -2164,6 +2064,7 @@ function buildStack(color, targetStack) {
       });
       div.addEventListener('mouseleave', function() {
         img.style.transform = 'scale(1)';
+        img.style.transformOrigin = '';
       });
     }
 
